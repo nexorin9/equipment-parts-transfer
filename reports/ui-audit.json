@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-20T05:05:18.268Z",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewports": [
+    {
+      "viewport": "1440×900",
+      "actualViewport": "1440×900",
+      "screenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-workbench-1440.png",
+      "drawerScreenshot": null,
+      "horizontalOverflow": 0,
+      "overflowOffenders": [],
+      "clippedByAncestor": [],
+      "scrollableOverflow": [],
+      "containerWidths": {
+        "body": 1440,
+        ".workbench": 1440,
+        ".pane--chat": 565,
+        ".chat": 565,
+        ".pane--draft": 874,
+        ".table-wrap": 874
+      },
+      "overlaps": [],
+      "sevenStates": {
+        "默认": true,
+        "悬停": true,
+        "按下": true,
+        "焦点可见": true,
+        "禁用": true,
+        "加载": true,
+        "空态": true,
+        "错态": true
+      },
+      "focusVisibleRule": true,
+      "reducedMotionRule": true,
+      "keyboard": {
+        "escHandlerRegistered": true,
+        "checkboxesLabeled": true,
+        "focusVisibleRule": true,
+        "tabbableCount": 51
+      },
+      "rawValueHits": 0,
+      "emojiHits": 0
+    },
+    {
+      "viewport": "1024×768",
+      "actualViewport": "1024×768",
+      "screenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-workbench-1024.png",
+      "drawerScreenshot": null,
+      "horizontalOverflow": 0,
+      "overflowOffenders": [],
+      "clippedByAncestor": [],
+      "scrollableOverflow": [],
+      "containerWidths": {
+        "body": 1024,
+        ".workbench": 1024,
+        ".pane--chat": 370,
+        ".chat": 370,
+        ".pane--draft": 653,
+        ".table-wrap": 653
+      },
+      "overlaps": [],
+      "sevenStates": {
+        "默认": true,
+        "悬停": true,
+        "按下": true,
+        "焦点可见": true,
+        "禁用": true,
+        "加载": true,
+        "空态": true,
+        "错态": true
+      },
+      "focusVisibleRule": true,
+      "reducedMotionRule": true,
+      "keyboard": {
+        "escHandlerRegistered": true,
+        "checkboxesLabeled": true,
+        "focusVisibleRule": true,
+        "tabbableCount": 51
+      },
+      "rawValueHits": 0,
+      "emojiHits": 0
+    },
+    {
+      "viewport": "768×1024",
+      "actualViewport": "768×1024",
+      "screenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-workbench-768.png",
+      "drawerScreenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-drawer-workbench-768.png",
+      "horizontalOverflow": 0,
+      "overflowOffenders": [],
+      "clippedByAncestor": [],
+      "scrollableOverflow": [],
+      "containerWidths": {
+        "body": 768,
+        ".workbench": 768,
+        ".pane--chat": 768,
+        ".chat": 768,
+        ".pane--draft": 768,
+        ".table-wrap": 768
+      },
+      "overlaps": [],
+      "sevenStates": {
+        "默认": true,
+        "悬停": true,
+        "按下": true,
+        "焦点可见": true,
+        "禁用": true,
+        "加载": true,
+        "空态": true,
+        "错态": true
+      },
+      "focusVisibleRule": true,
+      "reducedMotionRule": true,
+      "keyboard": {
+        "escHandlerRegistered": true,
+        "checkboxesLabeled": true,
+        "focusVisibleRule": true,
+        "tabbableCount": 51
+      },
+      "rawValueHits": 0,
+      "emojiHits": 0
+    },
+    {
+      "viewport": "390×844",
+      "actualViewport": "390×844",
+      "screenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-workbench-390.png",
+      "drawerScreenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-drawer-workbench-390.png",
+      "horizontalOverflow": 0,
+      "overflowOffenders": [],
+      "clippedByAncestor": [],
+      "scrollableOverflow": [],
+      "containerWidths": {
+        "body": 390,
+        ".workbench": 390,
+        ".pane--chat": 390,
+        ".chat": 390,
+        ".pane--draft": 390,
+        ".table-wrap": 390
+      },
+      "overlaps": [],
+      "sevenStates": {
+        "默认": true,
+        "悬停": true,
+        "按下": true,
+        "焦点可见": true,
+        "禁用": true,
+        "加载": true,
+        "空态": true,
+        "错态": true
+      },
+      "focusVisibleRule": true,
+      "reducedMotionRule": true,
+      "keyboard": {
+        "escHandlerRegistered": true,
+        "checkboxesLabeled": true,
+        "focusVisibleRule": true,
+        "tabbableCount": 51
+      },
+      "rawValueHits": 0,
+      "emojiHits": 0
+    }
+  ],
+  "statesScreenshot": "D:\\Agent-CFRS4\\projects\\round_119_20261123_115303\\equipment-parts-transfer\\docs\\screenshots\\skeleton-states.png"
+}

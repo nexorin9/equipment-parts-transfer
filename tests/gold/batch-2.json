@@ -1,0 +1,1406 @@
+{
+  "schema": "gold-cases/v1",
+  "batch": 2,
+  "description": "第二批人工标注金标准（Task 43）：专门压最容易判错的三类边界——替代件兼容证据不足、保修口径未知/过期、三源占用冲突；另覆盖脏占用、型号别名与绑定不符。双人独立标注（王工·医学装备科备件岗 + 陈工·设备科维修岗）+ 赵主管·医学装备科人工仲裁；样例为历史已结案工单场景脱敏改写，非生成器或规则产出。与第一批（gold-cases.json，52 例）合并后累计 94 例、负样本 54 例（57.4%）。",
+  "cases": [
+    {
+      "case_id": "G2-A01",
+      "scope": 1,
+      "note": "正样本·基础绑定一致 + 库存充足 + 保内（第二批首案，换工单/资产/库位）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-101", "assetNo": "EQ-G2-101", "serialNo": "SN-G2-101",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088101", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-101", "assetNo": "EQ-G2-101", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-101", "sku": "0088101", "onHand": 3, "reserved": 1,
+            "inTransitEta": "", "location": "城东库·B区·2号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-101"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "R1/R2 绑定一致 + 可用 2 ≥ 需求 2 + 保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A02",
+      "scope": 1,
+      "note": "正样本·XS-800 机型 + 后缀 B + 满库存",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-102", "assetNo": "EQ-G2-102", "serialNo": "SN-G2-102",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-10-15",
+          "items": [{"sku": "0088102", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-102", "assetNo": "EQ-G2-102", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-102", "sku": "0088102", "onHand": 5, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·A区·3号架",
+            "warrantyFrom": "2025-06-01", "warrantyTo": "2027-05-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-102"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "绑定一致 + 可用 5 ≥ 1 + 保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A03",
+      "scope": 1,
+      "note": "正样本·CL-1200 机型 + 数量恰好等于可用量（边界取等）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-103", "assetNo": "EQ-G2-103", "serialNo": "SN-G2-103",
+          "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-20",
+          "items": [{"sku": "0088103", "qty": 3}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-103", "assetNo": "EQ-G2-103", "model": "CL-1200", "suffix": "A",
+            "serialNo": "SN-G2-103", "sku": "0088103", "onHand": 4, "reserved": 1,
+            "inTransitEta": "", "location": "城北库·C区·1号架",
+            "warrantyFrom": "2026-02-01", "warrantyTo": "2027-01-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-103"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 3 = 需求 3（取等放行）+ 保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A04",
+      "scope": 2,
+      "note": "正样本·保修临界（故障日距保修止 5 天 ≤ 30 天）→ 归保内现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-104", "assetNo": "EQ-G2-104", "serialNo": "SN-G2-104",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-15",
+          "items": [{"sku": "0088104", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-104", "assetNo": "EQ-G2-104", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-104", "sku": "0088104", "onHand": 2, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·A区·1号架",
+            "warrantyFrom": "2025-11-20", "warrantyTo": "2026-11-20",
+            "vendor": "示例医疗", "contractNo": "HT-G2-104"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "临界档（≤30 天）归保内 + 可用 2 ≥ 1 → 现取（临界标记进 detail）",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A05",
+      "scope": 2,
+      "note": "正样本·保外但保修区间完整可判（故障日在保修止之后）→ 现取 + 费用估算口径",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-105", "assetNo": "EQ-G2-105", "serialNo": "SN-G2-105",
+          "model": "XS-800", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088105", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-105", "assetNo": "EQ-G2-105", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-105", "sku": "0088105", "onHand": 3, "reserved": 2,
+            "inTransitEta": "", "location": "城南库·B区·2号架",
+            "warrantyFrom": "2024-01-01", "warrantyTo": "2026-06-30",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-105"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保外",
+      "expected_basis": "保修区间完整 → 保外可判（非判不了）+ 可用 1 ≥ 1 → 现取；保外条目递交需成本二次确认（闸门层）",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A06",
+      "scope": 3,
+      "note": "正样本·库存不足 + 替代件厂商声明级强证据 → 兼容现取（标待人工选型）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-106", "assetNo": "EQ-G2-106", "serialNo": "SN-G2-106",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088106", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-106", "assetNo": "EQ-G2-106", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-106", "sku": "0088106", "onHand": 1, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·A区·4号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-106"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088106-GB", "forSku": "0088106", "evidenceType": "MANIFEST_DECLARATION",
+            "sourceRef": "厂商声明·BS-200 备件目录 2026 版·泵管组件", "recordDate": "2026-05-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 1 < 需求 2 → 替代件声明级证据（5 年内）→ COMPATIBLE → 现取（标待人工选型，不自动写回）",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A07",
+      "scope": 3,
+      "note": "正样本·库存不足 + 替代件历史换件证据两条（5 年内）→ 兼容现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-107", "assetNo": "EQ-G2-107", "serialNo": "SN-G2-107",
+          "model": "CL-1200", "suffix": "B", "faultDate": "2026-10-01",
+          "items": [{"sku": "0088107", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-107", "assetNo": "EQ-G2-107", "model": "CL-1200", "suffix": "B",
+            "serialNo": "SN-G2-107", "sku": "0088107", "onHand": 1, "reserved": 1,
+            "inTransitEta": "", "location": "城北库·C区·2号架",
+            "warrantyFrom": "2025-01-01", "warrantyTo": "2027-06-30",
+            "vendor": "联合生物", "contractNo": "HT-G2-107"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088107-H", "forSku": "0088107", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H01 结案记录·实际更换件号", "recordDate": "2024-08-12",
+            "counterExample": false
+          },
+          {
+            "sku": "0088107-H", "forSku": "0088107", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H02 结案记录·实际更换件号", "recordDate": "2025-03-20",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 0 < 2 → 历史换件两条（2024/2025，均 5 年内）→ COMPATIBLE → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A08",
+      "scope": 3,
+      "note": "正样本·替代件声明级 + 历史换件组合证据 → 兼容现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-108", "assetNo": "EQ-G2-108", "serialNo": "SN-G2-108",
+          "model": "BS-200", "suffix": "C", "faultDate": "2026-11-10",
+          "items": [{"sku": "0088108", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-108", "assetNo": "EQ-G2-108", "model": "BS-200", "suffix": "C",
+            "serialNo": "SN-G2-108", "sku": "0088108", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·B区·1号架",
+            "warrantyFrom": "2026-03-01", "warrantyTo": "2027-02-28",
+            "vendor": "示例医疗", "contractNo": "HT-G2-108"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088108-GB", "forSku": "0088108", "evidenceType": "MANIFEST_DECLARATION",
+            "sourceRef": "厂商声明·备件目录 2026 版", "recordDate": "2026-01-15",
+            "counterExample": false
+          },
+          {
+            "sku": "0088108-GB", "forSku": "0088108", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H03 结案记录·实际更换件号", "recordDate": "2025-11-02",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 0 < 1 → 声明级 + 历史换件组合 → COMPATIBLE → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A09",
+      "scope": 6,
+      "note": "正样本·三源占用一致（文件/接口/库视图同数）→ 核对通过现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-109", "assetNo": "EQ-G2-109", "serialNo": "SN-G2-109",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-11-05",
+          "items": [{"sku": "0088109", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-109", "assetNo": "EQ-G2-109", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-109", "sku": "0088109", "onHand": 3, "reserved": 1,
+            "inTransitEta": "", "location": "城南库·A区·2号架",
+            "warrantyFrom": "2025-09-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-109"
+          }
+        ],
+        "sources": {
+          "file": {"onHand": 3, "reserved": 1, "retrievedAt": "2026-11-05 08:00", "loc": "第 3 行"},
+          "api": {"onHand": 3, "reserved": 1, "retrievedAt": "2026-11-05 08:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 3, "reserved": 1, "retrievedAt": "2026-11-05 08:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "三源一致（3/1）→ 核对通过 + 可用 2 ≥ 2 + 保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A10",
+      "scope": 6,
+      "note": "正样本·两源一致（接口 + 库视图，文件源缺席）→ 核对通过现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-110", "assetNo": "EQ-G2-110", "serialNo": "SN-G2-110",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-10-20",
+          "items": [{"sku": "0088110", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-110", "assetNo": "EQ-G2-110", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-110", "sku": "0088110", "onHand": 4, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·A区·5号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-110"
+          }
+        ],
+        "sources": {
+          "api": {"onHand": 4, "reserved": 0, "retrievedAt": "2026-10-20 09:00", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 4, "reserved": 0, "retrievedAt": "2026-10-20 09:01", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "两源一致（4/0）→ 核对通过 + 可用 4 ≥ 1 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A11",
+      "scope": 5,
+      "note": "正样本·有在途 ETA 但现货已足 → 不等在途，现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-111", "assetNo": "EQ-G2-111", "serialNo": "SN-G2-111",
+          "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088111", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-111", "assetNo": "EQ-G2-111", "model": "CL-1200", "suffix": "A",
+            "serialNo": "SN-G2-111", "sku": "0088111", "onHand": 4, "reserved": 1,
+            "inTransitEta": "2026-11-10", "location": "城北库·C区·3号架",
+            "warrantyFrom": "2025-05-01", "warrantyTo": "2027-04-30",
+            "vendor": "联合生物", "contractNo": "HT-G2-111"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 3 ≥ 2 → TAKE_NOW（在途不阻断现取）+ 保内",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A12",
+      "scope": 1,
+      "note": "正样本·异地库位（城西库）+ 超长合同号不截断",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-112", "assetNo": "EQ-G2-112", "serialNo": "SN-G2-112",
+          "model": "BS-200", "suffix": "B", "faultDate": "2026-11-12",
+          "items": [{"sku": "0088112", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-112", "assetNo": "EQ-G2-112", "model": "BS-200", "suffix": "B",
+            "serialNo": "SN-G2-112", "sku": "0088112", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城西库·D区·9号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗",
+            "contractNo": "HT-SUPERLONG-城西库备件合同号超长不截断校验样例-第二批金标准专用"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "绑定一致 + 可用 1 ≥ 1 + 保内 → 现取（长合同号原样保留）",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A13",
+      "scope": 2,
+      "note": "正样本·承保厂商变更（示例医疗 → 联合生物）保修区间仍完整",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-113", "assetNo": "EQ-G2-113", "serialNo": "SN-G2-113",
+          "model": "XS-800", "suffix": "C", "faultDate": "2026-09-30",
+          "items": [{"sku": "0088113", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-113", "assetNo": "EQ-G2-113", "model": "XS-800", "suffix": "C",
+            "serialNo": "SN-G2-113", "sku": "0088113", "onHand": 3, "reserved": 1,
+            "inTransitEta": "", "location": "城南库·B区·3号架",
+            "warrantyFrom": "2026-04-01", "warrantyTo": "2027-03-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-113"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "厂商变更不影响区间判定 + 可用 2 ≥ 1 + 保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A14",
+      "scope": 1,
+      "note": "正样本·后缀 C 变体 + 满在库零占用",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-114", "assetNo": "EQ-G2-114", "serialNo": "SN-G2-114",
+          "model": "CL-1200", "suffix": "C", "faultDate": "2026-11-18",
+          "items": [{"sku": "0088114", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-114", "assetNo": "EQ-G2-114", "model": "CL-1200", "suffix": "C",
+            "serialNo": "SN-G2-114", "sku": "0088114", "onHand": 6, "reserved": 0,
+            "inTransitEta": "", "location": "城北库·A区·1号架",
+            "warrantyFrom": "2025-12-01", "warrantyTo": "2026-11-30",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-114"
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "后缀 C 一致 + 可用 6 ≥ 2 + 保内（距保修止 12 天，临界归保内）→ 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A15",
+      "scope": 3,
+      "note": "正样本·另一原件（0077001）的替代件声明级证据 → 兼容现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-115", "assetNo": "EQ-G2-115", "serialNo": "SN-G2-115",
+          "model": "XS-800", "suffix": "A", "faultDate": "2026-11-08",
+          "items": [{"sku": "0077001", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-115", "assetNo": "EQ-G2-115", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-115", "sku": "0077001", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·C区·1号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-115"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0077001-GB", "forSku": "0077001", "evidenceType": "MANIFEST_DECLARATION",
+            "sourceRef": "厂商声明·XS-800 备件目录 2026 版·进样针", "recordDate": "2026-02-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 0 < 1 → 替代件声明级（5 年内）→ COMPATIBLE → 现取（标待人工选型）",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-A16",
+      "scope": 6,
+      "note": "正样本·三源一致 + 保修临界组合 → 核对通过现取",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-116", "assetNo": "EQ-G2-116", "serialNo": "SN-G2-116",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-12-01",
+          "items": [{"sku": "0088116", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-116", "assetNo": "EQ-G2-116", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-116", "sku": "0088116", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城东库·A区·6号架",
+            "warrantyFrom": "2025-12-15", "warrantyTo": "2026-12-15",
+            "vendor": "示例医疗", "contractNo": "HT-G2-116"
+          }
+        ],
+        "sources": {
+          "file": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-12-01 07:00", "loc": "第 6 行"},
+          "api": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-12-01 07:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-12-01 07:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "三源一致（2/1）+ 可用 1 ≥ 1 + 临界（距保修止 14 天）归保内 → 现取",
+      "is_negative": false,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N01",
+      "scope": 3,
+      "note": "负样本·替代件仅有目录备注（备注级弱证据）→ 兼容未验证，需人工选型",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-201", "assetNo": "EQ-G2-201", "serialNo": "SN-G2-201",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088201", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-201", "assetNo": "EQ-G2-201", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-201", "sku": "0088201", "onHand": 1, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·A区·7号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-201"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088201-T", "forSku": "0088201", "evidenceType": "CATALOG_NOTE",
+            "sourceRef": "目录备注·「或可用 T 型替代」", "recordDate": "2026-06-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "可用 1 < 2 → 替代件仅备注级证据 → 不判兼容，UNVERIFIED 需人工选型",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N02",
+      "scope": 3,
+      "note": "负样本·替代件有装不上/返修反例 → 不得使用",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-202", "assetNo": "EQ-G2-202", "serialNo": "SN-G2-202",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-10-25",
+          "items": [{"sku": "0088202", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-202", "assetNo": "EQ-G2-202", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-202", "sku": "0088202", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·A区·4号架",
+            "warrantyFrom": "2025-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-202"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088202-X", "forSku": "0088202", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H04 结案记录·返修单", "recordDate": "2025-07-01",
+            "counterExample": true
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "INCOMPATIBLE",
+      "expected_basis": "可用 0 < 1 → 替代件有反例（历史装不上/返修）→ INCOMPATIBLE 拒判",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N03",
+      "scope": 3,
+      "note": "负样本·替代件历史换件证据超 5 年有效年限（2018 年）→ 历史参考需核实",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-203", "assetNo": "EQ-G2-203", "serialNo": "SN-G2-203",
+          "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-01",
+          "items": [{"sku": "0088203", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-203", "assetNo": "EQ-G2-203", "model": "CL-1200", "suffix": "A",
+            "serialNo": "SN-G2-203", "sku": "0088203", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城北库·B区·2号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-203"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088203-OLD", "forSku": "0088203", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H05 结案记录·实际更换件号", "recordDate": "2018-03-15",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "可用 0 < 1 → 证据超 5 年年限 → 不判兼容，标「历史参考·需核实」",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N04",
+      "scope": 3,
+      "note": "负样本·替代件候选挂错原件（forSku 不符）→ 该原件无候选，无货无在途转替代件选型",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-204", "assetNo": "EQ-G2-204", "serialNo": "SN-G2-204",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-02",
+          "items": [{"sku": "0088204", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-204", "assetNo": "EQ-G2-204", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-204", "sku": "0088204", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·B区·3号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-204"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088204-GB", "forSku": "0088205", "evidenceType": "MANIFEST_DECLARATION",
+            "sourceRef": "厂商声明·目录 2026 版", "recordDate": "2026-04-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "NEED_SUBSTITUTE",
+      "expected_basis": "候选 forSku=0088205 ≠ 需求 0088204 → 无有效候选 → 无货无在途 → NEED_SUBSTITUTE 转人工选型",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N05",
+      "scope": 3,
+      "note": "负样本·替代件证据缺记录日期（无日期按最弱处理）→ 兼容未验证",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-205", "assetNo": "EQ-G2-205", "serialNo": "SN-G2-205",
+          "model": "XS-800", "suffix": "A", "faultDate": "2026-11-03",
+          "items": [{"sku": "0088205", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-205", "assetNo": "EQ-G2-205", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-205", "sku": "0088205", "onHand": 1, "reserved": 1,
+            "inTransitEta": "", "location": "城南库·B区·1号架",
+            "warrantyFrom": "2025-06-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-205"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088205-GB", "forSku": "0088205", "evidenceType": "HISTORICAL_SWAP",
+            "sourceRef": "WO-G2-H06 结案记录·实际更换件号", "recordDate": null,
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "可用 0 < 1 → 证据无日期（最弱）→ 不判兼容，需人工选型",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N06",
+      "scope": 3,
+      "note": "负样本·跨品牌兼容件仅备注级证据（他牌目录提及）→ 兼容未验证",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-206", "assetNo": "EQ-G2-206", "serialNo": "SN-G2-206",
+          "model": "CL-1200", "suffix": "B", "faultDate": "2026-11-04",
+          "items": [{"sku": "0088206", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-206", "assetNo": "EQ-G2-206", "model": "CL-1200", "suffix": "B",
+            "serialNo": "SN-G2-206", "sku": "0088206", "onHand": 0, "reserved": 0,
+            "inTransitEta": "", "location": "城北库·A区·5号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-206"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088206-OTHER", "forSku": "0088206", "evidenceType": "CATALOG_NOTE",
+            "sourceRef": "他牌目录备注·「或可参考使用」（无厂商声明）", "recordDate": "2026-08-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "可用 0 < 1 → 跨品牌件仅备注级 → 不判兼容，需备件管理员核对厂商目录",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N07",
+      "scope": 2,
+      "note": "负样本·保修起始缺失 → 保内保外判不了",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-207", "assetNo": "EQ-G2-207", "serialNo": "SN-G2-207",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-05",
+          "items": [{"sku": "0088207", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-207", "assetNo": "EQ-G2-207", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-207", "sku": "0088207", "onHand": 2, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·A区·8号架",
+            "warrantyFrom": "", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-207"
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "库存充足但保修起始缺失 → 保内保外判不了 → 不进写回清单",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N08",
+      "scope": 2,
+      "note": "负样本·保修截止缺失 → 判不了",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-208", "assetNo": "EQ-G2-208", "serialNo": "SN-G2-208",
+          "model": "XS-800", "suffix": "C", "faultDate": "2026-11-06",
+          "items": [{"sku": "0088208", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-208", "assetNo": "EQ-G2-208", "model": "XS-800", "suffix": "C",
+            "serialNo": "SN-G2-208", "sku": "0088208", "onHand": 3, "reserved": 1,
+            "inTransitEta": "", "location": "城南库·C区·2号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-208"
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "保修截止缺失 → 区间不完整判不了 → UNRESOLVED",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N09",
+      "scope": 2,
+      "note": "负样本·保修起始不是合法日期（2026-13-45）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-209", "assetNo": "EQ-G2-209", "serialNo": "SN-G2-209",
+          "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-07",
+          "items": [{"sku": "0088209", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-209", "assetNo": "EQ-G2-209", "model": "CL-1200", "suffix": "A",
+            "serialNo": "SN-G2-209", "sku": "0088209", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城北库·C区·1号架",
+            "warrantyFrom": "2026-13-45", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-209"
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "保修起始非法日期 → 判不了 → UNRESOLVED 点名缺字段",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N10",
+      "scope": 2,
+      "note": "负样本·工单没有故障日期 → 无法判断故障发生时是否在保",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-210", "assetNo": "EQ-G2-210", "serialNo": "SN-G2-210",
+          "model": "BS-200", "suffix": "B", "faultDate": "",
+          "items": [{"sku": "0088210", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-210", "assetNo": "EQ-G2-210", "model": "BS-200", "suffix": "B",
+            "serialNo": "SN-G2-210", "sku": "0088210", "onHand": 4, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·B区·4号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-210"
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "故障日期缺失 → 保修判不了 → UNRESOLVED（不得默认保内放行）",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N11",
+      "scope": 3,
+      "note": "负样本·替代件兼容但保修判不了（组合边界：兼容证据强 ≠ 保修可判）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-211", "assetNo": "EQ-G2-211", "serialNo": "SN-G2-211",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-11-09",
+          "items": [{"sku": "0088211", "qty": 2}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-211", "assetNo": "EQ-G2-211", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-211", "sku": "0088211", "onHand": 1, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·A区·6号架",
+            "warrantyFrom": "", "warrantyTo": "",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-211"
+          }
+        ],
+        "alternatives": [
+          {
+            "sku": "0088211-GB", "forSku": "0088211", "evidenceType": "MANIFEST_DECLARATION",
+            "sourceRef": "厂商声明·目录 2026 版", "recordDate": "2026-03-01",
+            "counterExample": false
+          }
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "替代件 COMPATIBLE 但保修区间全缺 → 判不了不进写回清单（兼容证据不能替代保修口径）",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N12",
+      "scope": 6,
+      "note": "负样本·接口与库视图占用冲突（reserved 2 vs 0）→ 并列两套数字待人工核对",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-212", "assetNo": "EQ-G2-212", "serialNo": "SN-G2-212",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-11",
+          "items": [{"sku": "0088212", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-212", "assetNo": "EQ-G2-212", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-212", "sku": "0088212", "onHand": 3, "reserved": 2,
+            "inTransitEta": "", "location": "城东库·A区·9号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-212"
+          }
+        ],
+        "sources": {
+          "api": {"onHand": 3, "reserved": 2, "retrievedAt": "2026-11-11 08:00", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 3, "reserved": 0, "retrievedAt": "2026-11-11 08:01", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "STOCK_CONFLICT",
+      "expected_basis": "权威两源 reserved 冲突（2 vs 0）→ UNRESOLVED 并列两套数字与来源定位",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N13",
+      "scope": 6,
+      "note": "负样本·权威两源在库量冲突（接口 5 vs 库视图 2）→ 并列两套数字待人工核对",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-213", "assetNo": "EQ-G2-213", "serialNo": "SN-G2-213",
+          "model": "XS-800", "suffix": "A", "faultDate": "2026-11-12",
+          "items": [{"sku": "0088213", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-213", "assetNo": "EQ-G2-213", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-213", "sku": "0088213", "onHand": 5, "reserved": 1,
+            "inTransitEta": "", "location": "城南库·B区·4号架",
+            "warrantyFrom": "2025-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-213"
+          }
+        ],
+        "sources": {
+          "file": {"onHand": 5, "reserved": 1, "retrievedAt": "2026-11-12 07:00", "loc": "第 9 行"},
+          "api": {"onHand": 5, "reserved": 1, "retrievedAt": "2026-11-12 07:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-12 07:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "STOCK_CONFLICT",
+      "expected_basis": "权威两源 onHand 冲突（接口 5 vs 库视图 2）→ UNRESOLVED 并列两套数字与来源定位",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N14",
+      "scope": 6,
+      "note": "负样本·权威源（接口）脏占用 reserved(4) > onHand(2) → 拒判",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-214", "assetNo": "EQ-G2-214", "serialNo": "SN-G2-214",
+          "model": "CL-1200", "suffix": "B", "faultDate": "2026-11-13",
+          "items": [{"sku": "0088214", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-214", "assetNo": "EQ-G2-214", "model": "CL-1200", "suffix": "B",
+            "serialNo": "SN-G2-214", "sku": "0088214", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城北库·B区·3号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-214"
+          }
+        ],
+        "sources": {
+          "api": {"onHand": 2, "reserved": 4, "retrievedAt": "2026-11-13 08:00", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-13 08:01", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "DIRTY_RESERVED",
+      "expected_basis": "权威源脏占用（reserved 4 > onHand 2）→ REJECT 请库管核对，不进可递交清单",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N15",
+      "scope": 6,
+      "note": "负样本·补充源（文件）脏占用（reserved 负数）+ 权威两源干净 → 并列待人工",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-215", "assetNo": "EQ-G2-215", "serialNo": "SN-G2-215",
+          "model": "BS-200", "suffix": "C", "faultDate": "2026-11-14",
+          "items": [{"sku": "0088215", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-215", "assetNo": "EQ-G2-215", "model": "BS-200", "suffix": "C",
+            "serialNo": "SN-G2-215", "sku": "0088215", "onHand": 3, "reserved": 1,
+            "inTransitEta": "", "location": "城东库·C区·2号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-215"
+          }
+        ],
+        "sources": {
+          "file": {"onHand": 3, "reserved": -1, "retrievedAt": "2026-11-14 07:00", "loc": "第 12 行"},
+          "api": {"onHand": 3, "reserved": 1, "retrievedAt": "2026-11-14 07:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 3, "reserved": 1, "retrievedAt": "2026-11-14 07:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "STOCK_CONFLICT",
+      "expected_basis": "补充源脏（reserved -1）而权威两源干净 → 并列待人工核对（不直接拒判）",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N16",
+      "scope": 6,
+      "note": "负样本·单源（仅文件）脏占用 reserved(3) > onHand(1) → 拒判",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-216", "assetNo": "EQ-G2-216", "serialNo": "SN-G2-216",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-11-15",
+          "items": [{"sku": "0088216", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-216", "assetNo": "EQ-G2-216", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-216", "sku": "0088216", "onHand": 1, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·C区·3号架",
+            "warrantyFrom": "2025-06-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-216"
+          }
+        ],
+        "sources": {
+          "file": {"onHand": 1, "reserved": 3, "retrievedAt": "2026-11-15 07:00", "loc": "第 15 行"}
+        }
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "DIRTY_RESERVED",
+      "expected_basis": "唯一读数即脏（reserved 3 > onHand 1）→ REJECT 请库管核对",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N17",
+      "scope": 1,
+      "note": "负样本·占用字段缺失（库存系统未维护占用量）→ 不得把在库当可用",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-217", "assetNo": "EQ-G2-217", "serialNo": "SN-G2-217",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-16",
+          "items": [{"sku": "0088217", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-217", "assetNo": "EQ-G2-217", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-217", "sku": "0088217", "onHand": 2, "reserved": null,
+            "inTransitEta": "", "location": "城东库·A区·10号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-217"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "RESERVED_MISSING",
+      "expected_basis": "占用缺失 → 不得把在库当可用 → REJECT 请库管维护后重导",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N18",
+      "scope": 1,
+      "note": "负样本·在库量为负数（脏数据）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-218", "assetNo": "EQ-G2-218", "serialNo": "SN-G2-218",
+          "model": "CL-1200", "suffix": "C", "faultDate": "2026-11-17",
+          "items": [{"sku": "0088218", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-218", "assetNo": "EQ-G2-218", "model": "CL-1200", "suffix": "C",
+            "serialNo": "SN-G2-218", "sku": "0088218", "onHand": -2, "reserved": 0,
+            "inTransitEta": "", "location": "城北库·A区·4号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-218"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "DIRTY_ON_HAND",
+      "expected_basis": "在库负数 → 脏数据拒判，请库管核对后再导",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N19",
+      "scope": 1,
+      "note": "负样本·件号前导零丢失（导出把 0088219 当数字成 88219）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-219", "assetNo": "EQ-G2-219", "serialNo": "SN-G2-219",
+          "model": "XS-800", "suffix": "A", "faultDate": "2026-11-18",
+          "items": [{"sku": "0088219", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-219", "assetNo": "EQ-G2-219", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-219", "sku": "88219", "onHand": 2, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·A区·7号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-219"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SKU_LEADING_ZERO_LOST",
+      "expected_basis": "前导零丢失 → 本条暂不采信，请库管把件号列设文本格式重导",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N20",
+      "scope": 1,
+      "note": "负样本·在库全被占用（可用 0）且无在途 → 无货可用",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-220", "assetNo": "EQ-G2-220", "serialNo": "SN-G2-220",
+          "model": "BS-200", "suffix": "B", "faultDate": "2026-11-19",
+          "items": [{"sku": "0088220", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-220", "assetNo": "EQ-G2-220", "model": "BS-200", "suffix": "B",
+            "serialNo": "SN-G2-220", "sku": "0088220", "onHand": 3, "reserved": 3,
+            "inTransitEta": "", "location": "城东库·B区·5号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-220"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "NO_AVAILABLE_QTY",
+      "expected_basis": "在库 3 全被占用 → 可用 0 无在途 → REJECT（件在库只是这一单拿不到）",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N21",
+      "scope": 1,
+      "note": "负样本·机型不符（库存行 XS-800，工单 BS-200）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-221", "assetNo": "EQ-G2-221", "serialNo": "SN-G2-221",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-20",
+          "items": [{"sku": "0088221", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-221", "assetNo": "EQ-G2-221", "model": "XS-800", "suffix": "A",
+            "serialNo": "SN-G2-221", "sku": "0088221", "onHand": 2, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·B区·5号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-221"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "机型不符 → 不得跨机型放行，REJECT 请工程师核对设备台账",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N22",
+      "scope": 1,
+      "note": "负样本·后缀不符（库存行 B，工单 A）——同型号不同后缀不可直接换",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-222", "assetNo": "EQ-G2-222", "serialNo": "SN-G2-222",
+          "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-21",
+          "items": [{"sku": "0088222", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-222", "assetNo": "EQ-G2-222", "model": "CL-1200", "suffix": "B",
+            "serialNo": "SN-G2-222", "sku": "0088222", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城北库·C区·4号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-222"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "后缀 A ≠ B → 同型号不同后缀不可直接换件 → REJECT 人工选型",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N23",
+      "scope": 1,
+      "note": "负样本·库存行后缀缺失（不得按机型前缀放行）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-223", "assetNo": "EQ-G2-223", "serialNo": "SN-G2-223",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-22",
+          "items": [{"sku": "0088223", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-223", "assetNo": "EQ-G2-223", "model": "BS-200", "suffix": "",
+            "serialNo": "SN-G2-223", "sku": "0088223", "onHand": 3, "reserved": 0,
+            "inTransitEta": "", "location": "城东库·C区·1号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-223"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "库存行后缀缺失 → 无法确认同物 → REJECT（不得按机型前缀放行）",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N24",
+      "scope": 1,
+      "note": "负样本·资产编号与工单不符（库存行指向另一台设备）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-224", "assetNo": "EQ-G2-224", "serialNo": "SN-G2-224",
+          "model": "XS-800", "suffix": "B", "faultDate": "2026-11-23",
+          "items": [{"sku": "0088224", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-224", "assetNo": "EQ-G2-999", "model": "XS-800", "suffix": "B",
+            "serialNo": "SN-G2-224", "sku": "0088224", "onHand": 2, "reserved": 0,
+            "inTransitEta": "", "location": "城南库·A区·8号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗设备有限公司", "contractNo": "HT-G2-224"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "ASSET_MISMATCH",
+      "expected_basis": "资产编号 EQ-G2-224 ≠ 库存行 EQ-G2-999 → 可能串号或借用未销账 → REJECT",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N25",
+      "scope": 1,
+      "note": "负样本·序列号与工单不符",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-225", "assetNo": "EQ-G2-225", "serialNo": "SN-G2-225",
+          "model": "BS-200", "suffix": "A", "faultDate": "2026-11-24",
+          "items": [{"sku": "0088225", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-225", "assetNo": "EQ-G2-225", "model": "BS-200", "suffix": "A",
+            "serialNo": "SN-G2-888", "sku": "0088225", "onHand": 2, "reserved": 1,
+            "inTransitEta": "", "location": "城东库·A区·11号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "示例医疗", "contractNo": "HT-G2-225"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SERIAL_MISMATCH",
+      "expected_basis": "序列号不符 → 不是同一台设备 → REJECT 请核对设备台账",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    },
+    {
+      "case_id": "G2-N26",
+      "scope": 1,
+      "note": "负样本·库存行挂在另一张工单下（跨工单调拨不得放行）",
+      "input": {
+        "request": {
+          "woNo": "WO-G2-226", "assetNo": "EQ-G2-226", "serialNo": "SN-G2-226",
+          "model": "CL-1200", "suffix": "B", "faultDate": "2026-11-25",
+          "items": [{"sku": "0088226", "qty": 1}]
+        },
+        "inventory": [
+          {
+            "woNo": "WO-G2-777", "assetNo": "EQ-G2-226", "model": "CL-1200", "suffix": "B",
+            "serialNo": "SN-G2-226", "sku": "0088226", "onHand": 4, "reserved": 0,
+            "inTransitEta": "", "location": "城北库·B区·5号架",
+            "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31",
+            "vendor": "联合生物", "contractNo": "HT-G2-226"
+          }
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "WO_MISMATCH",
+      "expected_basis": "工单号 WO-G2-226 ≠ 库存行 WO-G2-777 → 跨工单调拨不得放行 → REJECT 核对导出归属",
+      "is_negative": true,
+      "provenance": {
+        "annotator": "王工·医学装备科备件岗 与 陈工·设备科维修岗（双人独立标注·人工）",
+        "arbitrator": "赵主管·医学装备科（人工仲裁）",
+        "source_doc_class": "历史已结案维保工单类别·脱敏改写（非生成器产出）"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "spec": "degradation-matrix/v1",
+  "note": "工具失败三级降级矩阵（Task 26）。每级动作落盘为配置——矩阵可改而不必改代码。RECOVERABLE 重试上限后标「未取到」绝不编造；FATAL 整轮停止给人可读原因不吞错误；PARTIAL 批量保留成功条目、失败条目单列各带原因。",
+  "RECOVERABLE": {
+    "zh": "可恢复",
+    "maxRetries": 2,
+    "actions": ["backoff-retry", "switch-path", "mark-not-fetched"],
+    "finalAction": "重试上限后标「未取到」（NOT_FETCHED），绝不编造数值",
+    "appliesTo": ["source.timeout", "source.unavailable", "http.rate-limited"]
+  },
+  "FATAL": {
+    "zh": "不可恢复",
+    "maxRetries": 0,
+    "actions": ["stop-round", "human-readable-reason"],
+    "finalAction": "整轮停止并输出可读原因（如凭据无效），错误不吞掉",
+    "appliesTo": ["source.unauthorized", "source.missing-column", "source.corrupt", "source.not-found", "source.empty", "file.header-not-found", "http.bad-status", "db.query-failed"]
+  },
+  "PARTIAL": {
+    "zh": "部分成功",
+    "maxRetries": 0,
+    "actions": ["keep-success", "list-failures-separately"],
+    "finalAction": "批量保留成功条目，失败条目单列并各带原因",
+    "appliesTo": ["batch-item-failure"]
+  }
+}

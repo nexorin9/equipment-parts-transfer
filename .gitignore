@@ -1,0 +1,35 @@
+# 运行时产物
+out/
+target/
+build/
+dist/
+logs/
+data/
+*.log
+*.tmp
+*.temp
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+
+# 本机配置（含凭据位，绝不入库）
+.env
+.env.local
+config/application.properties
+
+# IDE
+*.iml
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# round 元数据（不属于产品）
+score.json
+
+# 注意：qrcode.jpg 是 README「关注我们」区块的配图，不得排除

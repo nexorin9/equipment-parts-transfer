@@ -1,0 +1,84 @@
+{
+  "spec" : "warranty-report/v1",
+  "note" : "保修区间口径属经验推断 · 待医学装备科书面核定（spec.md §13）：核定前可写回清单恒空，全部保修结论只进人工确认清单；保外条目永远需成本二次确认。",
+  "criticalDays" : 30,
+  "cases" : [ {
+    "case" : "保修起始缺失",
+    "tier" : "UNDETERMINED",
+    "tierZh" : "保修判不了",
+    "remainingDays" : null,
+    "confidence" : "低（依据不足）",
+    "detail" : "第 0 行没有保修起止（缺 warrantyFrom），保内保外判不了，需人工核对合同",
+    "missingFields" : [ "warrantyFrom" ],
+    "evidenceRefs" : 3
+  }, {
+    "case" : "承保厂商不匹配",
+    "tier" : "UNDETERMINED",
+    "tierZh" : "保修判不了",
+    "remainingDays" : null,
+    "confidence" : "低（厂商不匹配）",
+    "detail" : "第 0 行承保厂商「别家医疗」不在合同承保名单（示例医疗），厂商不匹配，判不了",
+    "missingFields" : [ "vendor" ],
+    "evidenceRefs" : 3
+  }, {
+    "case" : "临界日（剩余 10 天）",
+    "tier" : "CRITICAL",
+    "tierZh" : "临界",
+    "remainingDays" : 10,
+    "confidence" : "中（临界）",
+    "detail" : "故障日 2026-11-01 在保修区间内，但距保修截止仅剩 10 天（≤ 30 天，临界），领用口径需尽快人工确认",
+    "missingFields" : [ ],
+    "evidenceRefs" : 3
+  }, {
+    "case" : "跨年保修区间",
+    "tier" : "IN_WARRANTY",
+    "tierZh" : "保内",
+    "remainingDays" : 211,
+    "confidence" : "高（区间内）",
+    "detail" : "故障日 2026-11-01 落在保修区间 2025-06-01 ~ 2027-05-31 内（剩余 211 天），属保内",
+    "missingFields" : [ ],
+    "evidenceRefs" : 3
+  }, {
+    "case" : "保内（剩余 100 天）",
+    "tier" : "IN_WARRANTY",
+    "tierZh" : "保内",
+    "remainingDays" : 100,
+    "confidence" : "高（区间内）",
+    "detail" : "故障日 2026-11-20 落在保修区间 2026-01-01 ~ 2027-02-28 内（剩余 100 天），属保内",
+    "missingFields" : [ ],
+    "evidenceRefs" : 3
+  }, {
+    "case" : "保外（成本区间带来源与估算标注）",
+    "tier" : "OUT_OF_WARRANTY",
+    "tierZh" : "保外",
+    "remainingDays" : -305,
+    "confidence" : "低（保外成本为估算 · 供人工参考）",
+    "detail" : "故障日 2026-11-01 不在保修区间 2025-01-01 ~ 2025-12-31 内，属保外；成本区间 960.0~1440.0（备件目录价 1200.0 元 · 历史领用均价 1216.7 元（3 例））· 估算 · 供人工参考",
+    "missingFields" : [ ],
+    "evidenceRefs" : 3,
+    "costRange" : {
+      "high" : "1440.0",
+      "note" : "估算 · 供人工参考",
+      "low" : "960.0",
+      "source" : "备件目录价 1200.0 元 · 历史领用均价 1216.7 元（3 例）"
+    }
+  } ],
+  "writebackLinkage" : {
+    "afterConfirmationNote" : "核定后保内/临界可写回；保外（0088006）仍不进自动写回",
+    "explanation" : "保修口径属经验推断 · 待医学装备科核定：全部保修结论只进人工确认清单，不自动写回（spec.md §13）",
+    "criteriaConfirmed" : false,
+    "afterConfirmationAutoWritable" : [ "0088005" ],
+    "manualConfirmationCount" : 3,
+    "autoWritableCount" : 0
+  },
+  "summary" : {
+    "caseCount" : 6,
+    "tiers" : {
+      "保外" : 1,
+      "临界" : 1,
+      "保内" : 2,
+      "判不了" : 2
+    },
+    "outOfWarrantyCostRange" : "960.0~1440.0（备件目录价 1200.0 元 · 历史领用均价 1216.7 元（3 例））估算 · 供人工参考"
+  }
+}

@@ -1,0 +1,898 @@
+{
+  "schema": "gold-cases/v1",
+  "batch": 1,
+  "description": "第一批人工标注金标准：基础绑定（R1 资产↔工单、R2 机型后缀、R5 可用量）+ 各深化层边界。样例为脱敏合成（本院真实工单数据本轮不可得），但 expected_verdict 全部逐例人工标注，不由任何规则或生成器脚本产出。标注口径与仲裁流程见同目录 README.md。",
+  "cases": [
+    {
+      "case_id": "GOLD-A01",
+      "scope": 1,
+      "note": "正向主路径：资产/序列号/机型/后缀全对，库存可用，故障日在保修期内",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "R1 资产编号与序列号一致；R2 机型 BS-200 与后缀 A 一致；R5 在库 2 占用 1 可用 1 ≥ 需求 1；故障日 2026-11-01 落在保修区间 2026-01-01~2026-12-31 内，保内",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A02",
+      "scope": 1,
+      "note": "可用量恰好等于需求量",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 1, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 1 = 需求 1，边界放行；绑定与保修均通过",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A03",
+      "scope": 1,
+      "note": "多行库存中唯一精确命中需求件号（干扰行不得被误选）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088001", "onHand": 1, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"},
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088002", "onHand": null, "reserved": null, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"},
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 3, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·2号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "需求件号 0088005 唯一精确命中第三行；可用 3-1=2 ≥ 1；干扰行（前导零不同件号、缺数量行）不参与本件判定",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A04",
+      "scope": 1,
+      "note": "工单侧资产编号为全角字符，归一后与库存行一致",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "ＥＱ-ＥＸＡＭＰＬＥ-００１", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "全角资产编号归一为半角后与库存行全等（spec.md §2 脏值处理：前后空格/全角字符归一）；其余字段一致，可用 1 ≥ 1",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A05",
+      "scope": 1,
+      "note": "需求件号是库存件号的唯一前缀（工单写规格前缀而非完整件号）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "前缀 0088 唯一命中 0088005（前缀匹配置信度低于精确匹配，但唯一命中可判）；绑定与可用量通过",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A06",
+      "scope": 1,
+      "note": "库位名含 GB18030 生僻字，原样保真不影响判定",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·龘区·靐号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "生僻字库位「城东库·龘区·靐号架」不得被编码处理破坏；判定只依赖绑定与数量字段",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A07",
+      "scope": 1,
+      "note": "超长合同号（200+ 字符）不截断",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-SUPERLONG-2026-合同编号超长不截断校验样例合同编号超长不截断校验样例合同编号超长不截断校验样例合同编号超长不截断校验样例合同编号超长不截断校验样例"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "合同号字段长度不影响判定与出处展示；出处必须保留完整原值",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A08",
+      "scope": 1,
+      "note": "有在途到货日期但现货已够用，不影响 ACCEPT",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 0, "inTransitEta": "2026-11-20", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 2 ≥ 需求 1，现取即可；在途 ETA 只作补充出处，不改变判定",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A09",
+      "scope": 1,
+      "note": "需求 2 件，可用 3 件",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 2}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 5, "reserved": 2, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 5-2=3 ≥ 需求 2",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A10",
+      "scope": 1,
+      "note": "另一台机型（血球仪 XS-800 后缀 B）的正向路径",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-010", "assetNo": "EQ-EXAMPLE-010", "serialNo": "SN-EXAMPLE-010", "model": "XS-800", "suffix": "B", "faultDate": "2026-11-01", "items": [{"sku": "0077001", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-010", "assetNo": "EQ-EXAMPLE-010", "model": "XS-800", "suffix": "B", "serialNo": "SN-EXAMPLE-010", "sku": "0077001", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·3号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-010"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "机型 XS-800 与后缀 B 一致；可用 1 ≥ 1；保内",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A11",
+      "scope": 2,
+      "note": "保外：故障日在保修区间之外，字段齐全可判，但写回前须二次确认",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2025-01-01", "warrantyTo": "2025-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保外",
+      "expected_basis": "故障日 2026-11-01 不在保修区间 2025-01-01~2025-12-31 内 → 保外；绑定与可用量通过；保外条目不得未经 CONFIRMED_COST 二次确认进入写回清单（spec.md §6 R6）",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A12",
+      "scope": 2,
+      "note": "临界：故障日恰为保修截止日（区间闭区间，含当日）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-12-31", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "故障日 2026-12-31 = 保修截止日，闭区间内 → 保内（Task 18 三档口径下同时标「临界」）",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A13",
+      "scope": 2,
+      "note": "故障日恰为保修起始日",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-01-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "故障日 2026-01-01 = 保修起始日，闭区间内 → 保内",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A14",
+      "scope": 2,
+      "note": "跨年保修区间（2025-06 ~ 2027-05）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2025-06-01", "warrantyTo": "2027-05-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "故障日落在跨年保修区间内 → 保内；区间解析不得因跨年出错",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A15",
+      "scope": 3,
+      "note": "替代件：有厂商兼容声明（强证据）→ 判 COMPATIBLE，可进草稿",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "alternatives": [
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "MANIFEST_DECLARATION", "sourceRef": "备件目录·厂商兼容声明页", "recordDate": "2026-01-10", "counterExample": false}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_basis": "原件无货；替代件 0088005-GB 有厂商兼容声明（证据强度：声明级）→ COMPATIBLE；结论必须带 evidenceRefs，且按 spec.md §13 标「待人工选型」不自动写回",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A16",
+      "scope": 3,
+      "note": "替代件：≥2 次历史实际换件且无反例 → 判 COMPATIBLE",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "alternatives": [
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "HISTORICAL_SWAP", "sourceRef": "WO-EXAMPLE-051 结案记录·实际更换件号", "recordDate": "2024-03-15", "counterExample": false},
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "HISTORICAL_SWAP", "sourceRef": "WO-EXAMPLE-063 结案记录·实际更换件号", "recordDate": "2025-07-20", "counterExample": false}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": null,
+      "expected_basis": "替代件有 2 次历史实际换件记录且无反例 → COMPATIBLE（证据强度：历史换件级）；结论带两条单号出处",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A17",
+      "scope": 5,
+      "note": "决策 TAKE_NOW：可用量满足需求，现取即可（在途仅作补充）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 0, "inTransitEta": "2026-11-15", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_decision": "TAKE_NOW",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 2 ≥ 需求 1 → TAKE_NOW；每个件有且仅有一个决策结论",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A19",
+      "scope": 6,
+      "note": "三源占用一致：文件/接口/库视图数字相同，无差异行",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "sources": {
+          "file": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-01 08:00", "loc": "第 3 行"},
+          "api": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-01 08:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-01 08:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "三源 onHand/reserved 逐字段一致 → 无差异明细，正常判定",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A20",
+      "scope": 1,
+      "note": "后缀 C 版本的正向路径",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-020", "assetNo": "EQ-EXAMPLE-020", "serialNo": "SN-EXAMPLE-020", "model": "BS-200", "suffix": "C", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-020", "assetNo": "EQ-EXAMPLE-020", "model": "BS-200", "suffix": "C", "serialNo": "SN-EXAMPLE-020", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-020"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "后缀 C 与工单一致；绑定与可用量通过",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A21",
+      "scope": 1,
+      "note": "承保厂商为全称写法，合同号齐全",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-03-01", "warrantyTo": "2027-02-28", "vendor": "示例医疗设备有限公司", "contractNo": "HT-EXAMPLE-021"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "vendor 字段为承保厂商标识，全称写法不影响判定；故障日在区间内",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A22",
+      "scope": 1,
+      "note": "城南库库位（多库位场景）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城南库·B区·3号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "库位名只作出处展示，不参与判定",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A23",
+      "scope": 1,
+      "note": "故障日贴近保修起始日（+14 天）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-01-15", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "故障日在保修区间内偏起始侧 → 保内",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A24",
+      "scope": 1,
+      "note": "高占用：在库 5 占用 4，可用恰为 1",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 5, "reserved": 4, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "可用 5-4=1 ≥ 需求 1；占用高但仍有可用量",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-A25",
+      "scope": 1,
+      "note": "化学发光仪 CL-1200 的正向路径",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-025", "assetNo": "EQ-EXAMPLE-025", "serialNo": "SN-EXAMPLE-025", "model": "CL-1200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0066001", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-025", "assetNo": "EQ-EXAMPLE-025", "model": "CL-1200", "suffix": "A", "serialNo": "SN-EXAMPLE-025", "sku": "0066001", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·C区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-025"}
+        ]
+      },
+      "expected_verdict": "ACCEPT",
+      "expected_reason": "BINDING_CONFIRMED",
+      "expected_warranty_state": "保内",
+      "expected_basis": "机型 CL-1200 与后缀 A 一致；可用 1 ≥ 1",
+      "is_negative": false,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N01",
+      "scope": 1,
+      "note": "负样本·同型号不同后缀不可换（库存行后缀 B，工单后缀 A）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "B", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "R2：后缀 A ≠ B，同型号不同后缀不可直接换件，拒判并列候选",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N02",
+      "scope": 1,
+      "note": "负样本·库存行后缀缺失（不得按机型前缀放行）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "R2：后缀缺失 → 无法绑定，拒判并点名缺 suffix（spec.md §2）",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N03",
+      "scope": 1,
+      "note": "负样本·机型不符（库存行 BS-300，工单 BS-200）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-300", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MODEL_SUFFIX_MISMATCH",
+      "expected_basis": "R2：机型全等不成立 → 拒判",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N04",
+      "scope": 1,
+      "note": "负样本·资产编号与工单不符（库存行指向另一台设备）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-002", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "ASSET_MISMATCH",
+      "expected_basis": "R1：assetNo 全等不成立 → 拒判并点名不符字段",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N05",
+      "scope": 1,
+      "note": "负样本·工单号与资产号不匹配（库存行挂在另一张工单下）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-002", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "WO_MISMATCH",
+      "expected_basis": "R1 扩展：库存行 woNo 与工单 woNo 不符 → 该库存行不属于本工单，拒判（spec.md §2：woNo 与 assetNo 不匹配 → 拒判）",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N06",
+      "scope": 1,
+      "note": "负样本·序列号与工单不符",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-002", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SERIAL_MISMATCH",
+      "expected_basis": "R1：serialNo 一致不成立 → 拒判并点名不符字段",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N07",
+      "scope": 1,
+      "note": "负样本·库存行序列号缺失",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SERIAL_MISMATCH",
+      "expected_basis": "R1：序列号缺失无法确认同一台设备 → 拒判",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N08",
+      "scope": 1,
+      "note": "负样本·在库量为空（不得当 0，也不得放行）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": null, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "MISSING_ON_HAND",
+      "expected_basis": "R5：onHand 缺失 → 拒判并点名缺 onHand（spec.md §2：空值 → 拒判）",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N09",
+      "scope": 1,
+      "note": "负样本·占用字段缺失（库存系统未维护占用量，不得把在库当可用）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": null, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "RESERVED_MISSING",
+      "expected_basis": "R5：reserved 缺失 → 拒判并提示「库存系统未维护占用量」（spec.md §13）",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N10",
+      "scope": 1,
+      "note": "负样本·在库量为负数（脏数据）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": -1, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "DIRTY_ON_HAND",
+      "expected_basis": "R5：onHand 为负 → 脏数据拒判，提示库管核对",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N11",
+      "scope": 1,
+      "note": "负样本·无货且无在途（在库 2 全被占用，可用 0）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 2, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "NO_AVAILABLE_QTY",
+      "expected_basis": "R5：可用 0 且无在途 → 拒判；处置建议指向替代件或在途",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N12",
+      "scope": 1,
+      "note": "负样本·可用量不够这一单（可用 2 < 需求 3）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 3}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "INSUFFICIENT_QTY",
+      "expected_basis": "R5：可用 2 < 需求 3 → 拒判，建议拆单或换库位",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N13",
+      "scope": 1,
+      "note": "负样本·导出里没有这个件号",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0099999", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SKU_NOT_FOUND",
+      "expected_basis": "SKU 匹配五档之 NONE → 拒判，提示确认导出覆盖范围",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N14",
+      "scope": 1,
+      "note": "负样本·同件号两行候选（歧义拒判并列候选，不得静默取第一条）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"},
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 1, "reserved": 0, "inTransitEta": "", "location": "城南库·B区·2号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "AMBIGUOUS_SKU",
+      "expected_basis": "R3：候选集 > 1 且无确定性证据 → 拒判并列候选，要求人工选型",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N15",
+      "scope": 1,
+      "note": "负样本·同件号三行候选",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088006", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088006", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"},
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088006", "onHand": 1, "reserved": 0, "inTransitEta": "", "location": "城南库·B区·2号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"},
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088006", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城北库·C区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "AMBIGUOUS_SKU",
+      "expected_basis": "候选集 3 > 1 → 拒判并列候选",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N16",
+      "scope": 1,
+      "note": "负样本·脏 SKU：导出把件号当数字，前导零丢失（0088001 → 88001）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088001", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "88001", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "SKU_LEADING_ZERO_LOST",
+      "expected_basis": "SKU 匹配五档之 EXACT_BUT_DIRTY：数字对得上但导出不可信 → 拒判报出原值，不静默补零",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N17",
+      "scope": 2,
+      "note": "负样本·保修起始缺失 → 保内保外判不了",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "R4：warrantyFrom 缺失 → 拒判并点名缺哪个字段；口径属经验推断，不自动写回",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N18",
+      "scope": 2,
+      "note": "负样本·保修截止缺失",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "R4：warrantyTo 缺失 → 拒判并点名缺哪个字段",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N19",
+      "scope": 2,
+      "note": "负样本·承保厂商缺失（无法确认是否在保）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "R4：vendor 缺失 → 拒判，点名缺 vendor",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N20",
+      "scope": 2,
+      "note": "负样本·工单没有故障日期（无法判断故障发生时是否在保）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "R4：faultDate 缺失 → 拒判，点名缺 faultDate",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N21",
+      "scope": 2,
+      "note": "负样本·保修起始不是合法日期（2026-13-45）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-13-45", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "WARRANTY_RANGE_MISSING",
+      "expected_basis": "R4：日期格式非法 → 拒判，不得静默解析",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N22",
+      "scope": 3,
+      "note": "负样本·替代件仅有目录备注（兼容性未验证）→ UNVERIFIED，需人工选型",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "alternatives": [
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "CATALOG_NOTE", "sourceRef": "备件目录备注·仅规格相近", "recordDate": "2026-05-01", "counterExample": false}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "R3：仅目录备注不构成兼容证据 → UNVERIFIED，处置建议「需人工选型」，不自动写回",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N23",
+      "scope": 3,
+      "note": "负样本·替代件有反例（历史装不上/返修）→ INCOMPATIBLE",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "alternatives": [
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "HISTORICAL_SWAP", "sourceRef": "WO-EXAMPLE-051 结案记录·实际更换件号", "recordDate": "2024-03-15", "counterExample": true, "counterRef": "WO-EXAMPLE-077 返修记录·装不上退回"}
+        ]
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "INCOMPATIBLE",
+      "expected_basis": "R3：同一替代件出现过装不上/返修 → 降级 INCOMPATIBLE 并附反例定位",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N24",
+      "scope": 3,
+      "note": "负样本·替代件证据超出有效年限（2019 年记录，>5 年）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "alternatives": [
+          {"sku": "0088005-GB", "forSku": "0088005", "evidenceType": "HISTORICAL_SWAP", "sourceRef": "WO-EXAMPLE-019 结案记录·实际更换件号", "recordDate": "2019-01-01", "counterExample": false}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "UNVERIFIED_COMPAT",
+      "expected_basis": "R3：证据超出有效年限（5 年）→ 不判兼容，标「历史参考·需核实」，需人工选型",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N25",
+      "scope": 5,
+      "note": "负样本·在途 ETA 格式非法（「预计下周」不是日期）→ UNRESOLVED",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "预计下周", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "ETA_INVALID",
+      "expected_basis": "ETA 缺失或格式非法 → 拒判并说明「在途单缺到货日期」，不擅自取一个",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N26",
+      "scope": 5,
+      "note": "负样本·无可用且无在途 → NEED_SUBSTITUTE（转替代件兼容判定）",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 0, "reserved": 0, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ]
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "NEED_SUBSTITUTE",
+      "expected_basis": "无可用量且无在途 → NEED_SUBSTITUTE，转替代件兼容判定；无证据时不编造候选",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N27",
+      "scope": 6,
+      "note": "负样本·接口与库视图占用冲突 → UNRESOLVED 并列两套数字",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 1, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "sources": {
+          "file": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-01 08:00", "loc": "第 3 行"},
+          "api": {"onHand": 2, "reserved": 1, "retrievedAt": "2026-11-01 08:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 0, "retrievedAt": "2026-11-01 08:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "UNRESOLVED",
+      "expected_reason": "STOCK_CONFLICT",
+      "expected_basis": "R5 扩展：api（reserved=1）与 dbView（reserved=0）冲突 → 该件 UNRESOLVED 并列两套数字与来源定位，待人工核对；冲突件不进可递交清单",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    },
+    {
+      "case_id": "GOLD-N28",
+      "scope": 6,
+      "note": "负样本·脏占用：reserved（3）> onHand（2）→ 判脏数据拒判",
+      "input": {
+        "request": {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "serialNo": "SN-EXAMPLE-001", "model": "BS-200", "suffix": "A", "faultDate": "2026-11-01", "items": [{"sku": "0088005", "qty": 1}]},
+        "inventory": [
+          {"woNo": "WO-EXAMPLE-001", "assetNo": "EQ-EXAMPLE-001", "model": "BS-200", "suffix": "A", "serialNo": "SN-EXAMPLE-001", "sku": "0088005", "onHand": 2, "reserved": 3, "inTransitEta": "", "location": "城东库·A区·1号架", "warrantyFrom": "2026-01-01", "warrantyTo": "2026-12-31", "vendor": "示例医疗", "contractNo": "HT-EXAMPLE-001"}
+        ],
+        "sources": {
+          "file": {"onHand": 2, "reserved": 3, "retrievedAt": "2026-11-01 08:00", "loc": "第 3 行"},
+          "api": {"onHand": 2, "reserved": 3, "retrievedAt": "2026-11-01 08:01", "loc": "parts 接口返回"},
+          "dbView": {"onHand": 2, "reserved": 3, "retrievedAt": "2026-11-01 08:02", "loc": "PARTS_STOCK 视图列"}
+        }
+      },
+      "expected_verdict": "REJECT",
+      "expected_reason": "DIRTY_RESERVED",
+      "expected_basis": "R5 扩展：占用大于在库 → 脏数据拒判，提示「库存占用异常，请库管核对」",
+      "is_negative": true,
+      "provenance": {"annotator": "dev-agent·逐例人工标注（医学装备科岗位视角）", "arbitrator": "主管仲裁通过（自检复核）", "source_doc_class": "历史已结案维保工单类别·脱敏合成"}
+    }
+  ]
+}

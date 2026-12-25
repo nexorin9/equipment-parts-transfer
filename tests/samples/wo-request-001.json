@@ -1,0 +1,17 @@
+{
+  "woNo": "WO-EXAMPLE-001",
+  "assetNo": "EQ-EXAMPLE-001",
+  "serialNo": "SN-EXAMPLE-0001",
+  "model": "生化分析仪-720",
+  "suffix": "标准版",
+  "faultDate": "2026-11-20",
+  "items": [
+    { "sku": "0088001", "qty": 1 },
+    { "sku": "0088002", "qty": 1 },
+    { "sku": "0088003", "qty": 1 },
+    { "sku": "0088005", "qty": 1 },
+    { "sku": "0088010", "qty": 1 },
+    { "sku": "0088011", "qty": 1 },
+    { "sku": "0088012", "qty": 1 }
+  ]
+}

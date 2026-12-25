@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医学装备科备件调拨系统 · 工作台</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="workbench.css">
+</head>
+<body data-view="workbench">
+
+<a class="skip-link" href="#draft-panel">跳到《备件调拨单》草稿</a>
+
+<!-- 图标雪碧图：内容由 scripts/build-icon-sprite.mjs 从 design-system/icons/ 生成，勿手改 -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<!-- ICON_SPRITE:BEGIN -->
+  <defs>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+    </symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" />
+  <path d="M6 18h12" />
+  <path d="M6 14h12" />
+  <rect width="12" height="12" x="6" y="10" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" />
+    </symbol>
+    <symbol id="i-clipboard-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+    </symbol>
+    <symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+    </symbol>
+    <symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+  <path d="m9 11 3 3L22 4" />
+    </symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" />
+    </symbol>
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+    </symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="M12 8v4" />
+  <path d="M12 16h.01" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+    </symbol>
+    <symbol id="i-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" />
+    </symbol>
+    <symbol id="i-rotate-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+  <path d="M13 6h8" />
+  <path d="M13 12h8" />
+  <path d="M13 18h8" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" />
+  <path d="m7 16.5-4.74-2.85" />
+  <path d="m7 16.5 5-3" />
+  <path d="M7 16.5v5.17" />
+  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" />
+  <path d="m17 16.5-5-3" />
+  <path d="m17 16.5 4.74-2.85" />
+  <path d="M17 16.5v5.17" />
+  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" />
+  <path d="M12 8 7.26 5.15" />
+  <path d="m12 8 4.74-2.85" />
+  <path d="M12 13.5V8" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14" />
+  <path d="M12 5v14" />
+    </symbol>
+    <symbol id="i-square-check-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5" />
+  <path d="m9 11 3 3L22 4" />
+    </symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+    </symbol>
+  </defs>
+  <!-- ICON_SPRITE:END -->
+</svg>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg>
+    <span class="topbar__name">医学装备科备件调拨系统</span>
+  </div>
+
+  <div class="topbar__context">
+    <span class="topbar__label">当前工单</span>
+    <span class="chip" id="ctx-wo">—</span>
+    <span class="chip chip--muted" id="ctx-asset">尚未选择工单</span>
+  </div>
+
+  <div class="topbar__actions">
+    <span class="topbar__counter" id="topbar-counter">待确认 0 · 拒判 0</span>
+    <span class="mode-switch" role="group" aria-label="模式切换：查 / 起草 / 递交">
+      <button class="btn btn--ghost btn--sm mode-btn" type="button" data-action="mode" data-mode="ASK">查</button>
+      <button class="btn btn--ghost btn--sm mode-btn is-selected" type="button" data-action="mode" data-mode="PLAN">起草</button>
+      <button class="btn btn--ghost btn--sm mode-btn" type="button" data-action="mode" data-mode="EDIT">递交</button>
+    </span>
+    <button class="btn btn--ghost" type="button" data-action="toggle-draft" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
+      <span>调拨单草稿</span>
+      <span class="btn__badge" id="draft-badge">0</span>
+    </button>
+    <button class="btn btn--primary" type="button" data-action="submit">
+      <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+      <span>递交调拨单</span>
+    </button>
+  </div>
+</header>
+
+<main class="workbench" id="workbench">
+
+  <!-- ============================================================ 左：对话栏 -->
+  <section class="pane pane--chat" aria-label="对话栏">
+    <div class="pane__head">
+      <div class="pane__heading">
+        <svg class="icon" aria-hidden="true"><use href="#i-message-square"></use></svg>
+        <h1 class="pane__title">对话</h1>
+      </div>
+      <div class="pane__meta">
+        <span class="pane__caption">它查到的</span>
+        <span class="pane__stat">取数 3 次 · 用时 2.4 秒</span>
+      </div>
+    </div>
+
+    <!-- 错态横幅：真实 HttpProblem → problemSlug 映射中文文案 + 重试入口 -->
+    <div class="problem problem--banner" id="error-banner" hidden role="alert">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>
+      <div class="problem__body">
+        <p class="problem__title" id="error-title"></p>
+        <p class="problem__detail" id="error-body"></p>
+        <p class="problem__slug" id="error-slug"></p>
+      </div>
+      <button class="btn btn--secondary btn--sm" type="button" data-action="retry-poll">
+        <svg class="icon" aria-hidden="true"><use href="#i-rotate-cw"></use></svg>
+        <span>重试</span>
+      </button>
+    </div>
+
+    <!-- 待办工单（真实轮询结果） -->
+    <div class="pending-orders" id="pending-orders" hidden aria-label="待办工单">
+      <span class="pane__caption">待办工单</span>
+      <ul class="pending-orders__list" id="pending-orders-list" role="list"></ul>
+    </div>
+
+    <!-- 实时结论（/api/state 渲染；无数据时显示空态） -->
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="问答记录"></div>
+
+    <div class="empty" id="empty-state" hidden>
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
+      <h3 class="empty__title">暂无待办工单与需求</h3>
+      <p class="empty__hint">等待工单轮询带入待办；也可以手工录入一条备件需求，立刻开始判定。</p>
+      <button class="btn btn--secondary" type="button" data-action="open-manual">手工录入备件需求</button>
+    </div>
+
+    <!-- 首启引导：手工录入备件需求 -->
+    <form class="manual-form" id="manual-form" hidden autocomplete="off" aria-label="手工录入备件需求">
+      <div class="manual-form__grid">
+        <label class="field"><span class="field__label">工单号 *</span>
+          <input class="input" name="woNo" required placeholder="WO-…"></label>
+        <label class="field"><span class="field__label">资产编号 *</span>
+          <input class="input" name="assetNo" required placeholder="EQ-…"></label>
+        <label class="field"><span class="field__label">序列号 *</span>
+          <input class="input" name="serialNo" required placeholder="SN-…"></label>
+        <label class="field"><span class="field__label">机型 *</span>
+          <input class="input" name="model" required placeholder="BS-200"></label>
+        <label class="field"><span class="field__label">后缀 *</span>
+          <input class="input" name="suffix" required placeholder="A"></label>
+        <label class="field"><span class="field__label">故障日期</span>
+          <input class="input" name="faultDate" type="date"></label>
+        <label class="field"><span class="field__label">库房编号</span>
+          <input class="input" name="warehouse" placeholder="W1（可空）"></label>
+      </div>
+      <div class="manual-form__items" id="manual-items">
+        <div class="manual-form__item">
+          <input class="input" name="sku" required placeholder="备件料号 *">
+          <input class="input input--qty" name="qty" type="number" min="1" value="1" aria-label="数量">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="add-item"
+                  aria-label="再加一行备件条目">＋ 一行</button>
+        </div>
+      </div>
+      <div class="manual-form__actions">
+        <button class="btn btn--primary" type="submit">发起判定</button>
+        <button class="btn btn--ghost" type="button" data-action="close-manual">取消</button>
+      </div>
+    </form>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="composer__label" for="ask">继续追问</label>
+      <div class="composer__row">
+        <input class="input" id="ask" name="ask" type="text"
+               placeholder="例如：这批在途到货时间是哪天？">
+        <button class="btn btn--secondary" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+          <span>提问</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============================================== 中：待确认细线（分隔） -->
+  <div class="divider" role="separator" aria-orientation="vertical" aria-label="待确认">
+    <span class="divider__label">待确认</span>
+  </div>
+
+  <!-- ========================================================== 右：调拨单草稿 -->
+  <section class="pane pane--draft" id="draft-panel" aria-label="备件调拨单草稿">
+    <div class="pane__head">
+      <div class="pane__heading">
+        <svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"></use></svg>
+        <h2 class="pane__title">备件调拨单草稿</h2>
+      </div>
+      <div class="pane__meta">
+        <span class="pane__caption">你确认的</span>
+        <span class="tag tag--pending">待确认 3</span>
+      </div>
+    </div>
+
+    <div class="draft__summary">
+      <span class="draft__id">草稿号 <b class="mono" id="draft-no">—</b></span>
+      <span class="draft__count" id="draft-count">共 0 条 · 已确认 <b>0</b> 条 · 待确认 <b>0</b> 条 · 拒判 <b>0</b> 条</span>
+      <button class="btn btn--ghost btn--sm" type="button" data-action="check-all">
+        <svg class="icon" aria-hidden="true"><use href="#i-list-checks"></use></svg>
+        <span>全部勾选</span>
+      </button>
+    </div>
+
+    <div class="empty empty--draft" id="draft-empty" hidden>
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#i-clipboard-check"></use></svg>
+      <h3 class="empty__title">还没有《备件调拨单》草稿</h3>
+      <p class="empty__hint">在左栏发起一条备件需求（或等工单轮询带入），判定通过后草稿会落在这里，逐条勾选后才能递交。</p>
+      <button class="btn btn--secondary" type="button" data-action="open-manual">手工录入备件需求</button>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="调拨单条目表格，可横向滚动">
+      <table class="grid">
+        <caption class="visually-hidden">备件调拨单条目，逐条勾选确认后方可递交</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-check"><span class="visually-hidden">勾选</span></th>
+            <th scope="col">件号</th>
+            <th scope="col" class="col-opt">库位</th>
+            <th scope="col" class="num">需求</th>
+            <th scope="col" class="num">可用</th>
+            <th scope="col" class="col-opt">保修</th>
+            <th scope="col">结论</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody id="draft-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="reject" id="reject-section" hidden>
+      <div class="reject__head">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield-alert"></use></svg>
+        <span id="reject-count">拒判与待人工处理 0 条</span>
+      </div>
+      <ul class="reject__list" id="reject-list" role="list"></ul>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================= 状态样例（骨架自检用） -->
+<section class="states" id="states" aria-label="组件状态样例">
+  <div class="states__head">
+    <h2 class="states__title">七态样例</h2>
+    <p class="states__hint">骨架阶段的组件状态自检面板：默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错，各留一个可触发样例。</p>
+  </div>
+
+  <div class="states__grid">
+    <article class="state-card">
+      <h3 class="state-card__title">按钮</h3>
+      <div class="state-card__row">
+        <button class="btn btn--primary" type="button">默认</button>
+        <button class="btn btn--primary is-hover" type="button">悬停</button>
+        <button class="btn btn--primary is-active" type="button">按下</button>
+        <button class="btn btn--primary is-focus" type="button">焦点可见</button>
+        <button class="btn btn--primary" type="button" disabled>禁用</button>
+        <button class="btn btn--primary" type="button" aria-busy="true">
+          <svg class="icon icon--spin" aria-hidden="true"><use href="#i-loader-circle"></use></svg>
+          <span>取数中</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="state-card">
+      <h3 class="state-card__title">表格加载态</h3>
+      <div class="skeleton-table" aria-hidden="true">
+        <div class="skeleton skeleton--head"></div>
+        <div class="skeleton skeleton--row skeleton--anim"></div>
+        <div class="skeleton skeleton--row skeleton--anim"></div>
+        <div class="skeleton skeleton--row skeleton--anim"></div>
+      </div>
+      <p class="state-card__note">骨架行占位，真实在途请求时替换为条目行。</p>
+    </article>
+
+    <article class="state-card">
+      <h3 class="state-card__title">表格空态</h3>
+      <div class="empty">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-clipboard-list"></use></svg>
+        <p class="empty__title">本工单暂无可调拨的备件</p>
+        <p class="empty__hint">待办工单队列为空时显示。请先在工单系统派单，或点下方按钮手工录入一条备件需求。</p>
+        <button class="btn btn--secondary btn--sm" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>手工录入备件需求</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="state-card">
+      <h3 class="state-card__title">错态</h3>
+      <div class="problem" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>
+        <div class="problem__body">
+          <p class="problem__title">库存接口读取超时，未取到占用量</p>
+          <p class="problem__detail">请稍后重试；若持续失败，请联系信息科检查库存系统接口地址与只读账号权限。</p>
+          <p class="problem__slug">错误码 parts-api-timeout</p>
+        </div>
+        <button class="btn btn--secondary btn--sm" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate-cw"></use></svg>
+          <span>重试</span>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<pre class="audit" id="audit-out" hidden></pre>
+
+<!-- 递交/确认反馈 toast（禁用原生 alert；成功含回执号，失败含可读原因） -->
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

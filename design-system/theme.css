@@ -1,0 +1,223 @@
+/* ==========================================================================
+   医学装备科备件调拨系统 · 运行时主题（theme.css）
+   ------------------------------------------------------------------------
+   AUTO-GENERATED —— DO NOT EDIT. 由 scripts/build-tokens.mjs 生成。
+   源文件：design-system/primitives.css（原始值层）+ design-system/tokens.css（语义层 · 唯一真源）
+   内容指纹：sha256:9959806b3b5925b4112babd85112d9965496ddba6e3bc3c0f04807d890b02048
+   要改令牌请改上面两份源文件后重跑 node scripts/build-tokens.mjs，不要手改本文件。
+   ========================================================================== */
+
+:root {
+  /* ---- 表面与层级 ---- */
+  --surface-page: #f6f7f8;
+  --surface-card: #ffffff;
+  --surface-sunken: #f1f3f5;
+  --surface-inverse: #1a1f24;
+  --surface-primary-subtle: #e3f0f1;
+  --surface-overlay: #ffffff;
+
+  /* ---- 分隔线 ---- */
+  --border-hairline: 1px;
+  --border-subtle: #e2e6ea;
+  --border-default: #cbd2d9;
+  --border-strong: #98a2ac;
+  --border-focus: #12707b;
+
+  /* ---- 文字层级 ---- */
+  --text-strong: #1a1f24;
+  --text-body: #3c464f;
+  --text-secondary: #5b6670;
+  --text-muted: #98a2ac;
+  --text-on-primary: #ffffff;
+  --text-on-inverse: #ffffff;
+  --text-link: #0e5a63;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+
+  /* ---- 主色 ---- */
+  --primary: #0e5a63;
+  --primary-hover: #12707b;
+  --primary-active: #0a454c;
+  --primary-subtle: #e3f0f1;
+  --primary-border: #b9d9dd;
+  --on-primary: #ffffff;
+
+  /* ---- 语义四色 ---- */
+  --state-available: #067647;
+  --state-available-bg: #e4f4ed;
+  --state-available-border: #a9e0c6;
+  --state-rejected: #b42318;
+  --state-rejected-bg: #fbe9e7;
+  --state-rejected-border: #f2b8b3;
+  --state-pending: #b54708;
+  --state-pending-bg: #fdf1e3;
+  --state-pending-border: #f5d19a;
+  --state-cost-risk: #175cd3;
+  --state-cost-risk-bg: #e8f0fd;
+  --state-cost-risk-border: #b3cdfa;
+
+  /* ---- 字重与行高 ---- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-table: 1.35;
+  --leading-number: 1.1;
+
+  /* ---- 间距栅格 ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* ---- 阴影 ---- */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --shadow-overlay: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --shadow-modal: 0 24px 48px rgba(16, 24, 40, 0.18);
+
+  /* ---- 动效四档 ---- */
+  --duration-1: 120ms;
+  --duration-2: 180ms;
+  --duration-3: 240ms;
+  --duration-4: 320ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* ---- 焦点环 ---- */
+  --focus-ring-color: #12707b;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---- 布局尺寸 ---- */
+  --layout-sidebar-width: 240px;
+  --layout-content-max: 1280px;
+  --layout-topbar-height: 60px;
+  --table-header-height: 40px;
+  --table-row-height: 36px;
+  --table-row-height-compact: 32px;
+  --table-row-height-active: 44px;
+  --hairline: 1px;
+
+  /* ---- 字体族与数字 ---- */
+  --font-sans-stack: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono-stack: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --numeric-tabular: tabular-nums;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --numeric-align: tabular-nums;
+
+  /* ---- 其他 ---- */
+  --c-canvas: #f6f7f8;
+  --c-surface: #ffffff;
+  --c-surface-sunken: #f1f3f5;
+  --c-white: #ffffff;
+  --c-line: #e2e6ea;
+  --c-line-strong: #cbd2d9;
+  --c-ink-900: #1a1f24;
+  --c-ink-700: #3c464f;
+  --c-ink-500: #5b6670;
+  --c-ink-400: #98a2ac;
+  --c-primary-800: #0a454c;
+  --c-primary-700: #0e5a63;
+  --c-primary-600: #12707b;
+  --c-primary-200: #b9d9dd;
+  --c-primary-100: #e3f0f1;
+  --c-success-700: #067647;
+  --c-success-200: #a9e0c6;
+  --c-success-100: #e4f4ed;
+  --c-danger-700: #b42318;
+  --c-danger-200: #f2b8b3;
+  --c-danger-100: #fbe9e7;
+  --c-warning-700: #b54708;
+  --c-warning-200: #f5d19a;
+  --c-warning-100: #fdf1e3;
+  --c-info-700: #175cd3;
+  --c-info-200: #b3cdfa;
+  --c-info-100: #e8f0fd;
+  --c-focus: #12707b;
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.875rem;
+  --fs-lg: 1rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.625rem;
+  --fs-3xl: 2rem;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-table: 1.35;
+  --lh-number: 1.1;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+  --sh-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --sh-overlay: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --sh-modal: 0 24px 48px rgba(16, 24, 40, 0.18);
+  --d-1: 120ms;
+  --d-2: 180ms;
+  --d-3: 240ms;
+  --d-4: 320ms;
+  --easing-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --easing-move: ease-in-out;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --sidebar-width: 240px;
+  --content-max: 1280px;
+  --topbar-height: 60px;
+  --toast-max-w: 28rem;
+  --tbl-head-h: 40px;
+  --tbl-row-h: 36px;
+  --tbl-row-h-compact: 32px;
+  --tbl-row-h-active: 44px;
+  --toast-max-width: 28rem;
+
+}
+
+/* 全局基线：焦点可见（WCAG 2.4.7）—— 禁止 outline: none 了事 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* 动效降级：尊重系统「减少动态效果」偏好 —— 时长归零，布局不位移 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-1: 0ms;
+    --duration-2: 0ms;
+    --duration-3: 0ms;
+    --duration-4: 0ms;
+  }
+}

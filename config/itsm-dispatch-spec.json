@@ -1,0 +1,49 @@
+{
+  "spec": "itsm-dispatch-request/v1",
+  "description": "院端 ITSM 调拨申请外发字段规范（spec.md §2 的机器可读落盘）。Task 37 契约测试逐字段比对请求体与本规范；客户端与本规范共用同一序列化实现（DispatchRequestClient.serialize）。",
+  "endpoint": {
+    "method": "POST",
+    "url": "{ITSM_API_BASE_URL}/api/v1/work-orders/{wo_no}/dispatch-requests",
+    "headers": {
+      "Authorization": "Bearer $ITSM_API_TOKEN",
+      "Content-Type": "application/json; charset=utf-8",
+      "Idempotency-Key": "sha256(woNo|sku|batchKey)"
+    },
+    "idempotency": {
+      "formula": "sha256(woNo + \"|\" + skus.join(\",\") + \"|\" + batchKey)",
+      "singleItemNote": "单件递交时与 spec.md §2 公式 sha256(woNo|sku|batchKey) 逐字节一致",
+      "stability": "与时间戳、重试次数、进程重启无关",
+      "replay": "同键重投返回同一回执号，对端只生成一张调拨单"
+    }
+  },
+  "requestBody": {
+    "woNo": {"type": "string", "required": true, "description": "工单号"},
+    "assetNo": {"type": "string", "required": true, "description": "资产编号"},
+    "items": {
+      "type": "array",
+      "required": true,
+      "minItems": 1,
+      "items": {
+        "sku": {"type": "string", "required": true, "description": "备件料号（文本，保留前导零）"},
+        "qty": {"type": "integer", "required": true, "minimum": 1, "description": "调拨数量"},
+        "location": {"type": "string", "required": false, "description": "取料库位"},
+        "warrantyState": {"type": "string", "required": false, "enum": ["保内", "保外", "待确认"], "description": "保修归属（口径经验推断 · 待医学装备科核定）"},
+        "evidenceRefs": {"type": "array", "required": true, "minItems": 1, "description": "出处引用（库存占用行 / 在途单号 / 保修条款出处），无出处的条目不得外发", "items": {"sourceFile": "string", "sheet": "string|null", "row": "integer", "field": "string", "rawValue": "string"}}
+      }
+    },
+    "comment": {"type": "string", "required": false, "description": "备注"}
+  },
+  "responseBody": {
+    "receiptNo": {"type": "string", "required": true, "description": "回执号（回写本地幂等键表与线程账）"},
+    "acceptedAt": {"type": "string", "required": false, "description": "对端受理时间"},
+    "state": {"type": "string", "required": false, "enum": ["ACCEPTED", "REJECTED", "PENDING"], "description": "对端状态；越界报协议错误，不静默接受"}
+  },
+  "failureRecovery": {
+    "retryable": ["5xx", "429", "408", "timeout", "connect-failure"],
+    "maxRetries": 3,
+    "backoff": "50ms * 2^(attempt-1)，上限 400ms",
+    "nonRetryable": ["401", "403"],
+    "exhausted": "置 pending_writeback（幂等键表保持 PENDING）+ 托盘提示，不静默丢弃",
+    "credentials": "ITSM_API_TOKEN 只从环境变量读，不进 URL、不进日志、不进错误详情、不进线程账"
+  }
+}

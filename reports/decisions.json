@@ -1,0 +1,167 @@
+{
+  "spec" : "decisions/v1",
+  "cases" : [ {
+    "case" : "S1 够用现取",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "ACCEPT",
+      "verdictZh" : "通过",
+      "reason" : "BINDING_CONFIRMED",
+      "decision" : "TAKE_NOW",
+      "decisionZh" : "现取",
+      "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+      "basis" : [ "可用量 1 ≥ 需求 1", "库位 城东库·A区·1号架" ],
+      "etas" : [ ],
+      "evidenceCount" : 9
+    } ],
+    "decisions" : {
+      "0088005" : "TAKE_NOW"
+    }
+  }, {
+    "case" : "S2 不够但在途可等",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "WAIT_IN_TRANSIT",
+      "decision" : "WAIT_IN_TRANSIT",
+      "decisionZh" : "等在途",
+      "detail" : "可用 1 件不够 2 件，但在途最早 2026-11-06 到货（5 天 ≤ 可等 14 天），可等在途",
+      "basis" : [ "最早在途 ETA 2026-11-06（距故障日 5 天）" ],
+      "etas" : [ "2026-11-06" ],
+      "evidenceCount" : 4
+    } ],
+    "decisions" : {
+      "0088005" : "WAIT_IN_TRANSIT"
+    }
+  }, {
+    "case" : "S3 无货无在途",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "NEED_SUBSTITUTE",
+      "decision" : "NEED_SUBSTITUTE",
+      "decisionZh" : "需替代件",
+      "detail" : "在库为零且无在途到货，唯一出路是替代件选型（转兼容判定）",
+      "basis" : [ "在库量 0", "无在途" ],
+      "etas" : [ ],
+      "evidenceCount" : 4
+    } ],
+    "decisions" : {
+      "0088005" : "NEED_SUBSTITUTE"
+    }
+  }, {
+    "case" : "S4 ETA 非法",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "ETA_INVALID",
+      "decision" : "ETA_INVALID",
+      "decisionZh" : "在途单缺到货日期",
+      "detail" : "在途单缺到货日期（格式非法：预计下周），无法判断能否等到，需人工核对在途单",
+      "basis" : [ "ETA 非法：预计下周" ],
+      "etas" : [ "预计下周" ],
+      "evidenceCount" : 4
+    } ],
+    "decisions" : {
+      "0088005" : "ETA_INVALID"
+    }
+  }, {
+    "case" : "S5 占满拒判",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "REJECT",
+      "verdictZh" : "不可用",
+      "reason" : "NO_AVAILABLE_QTY",
+      "decision" : "STOCK_REJECT",
+      "decisionZh" : "库存拒判",
+      "detail" : "第 3 行在库 2 件，已占用 2 件，可用为零",
+      "basis" : [ "可用量 0 < 需求 1", "无在途" ],
+      "etas" : [ ],
+      "evidenceCount" : 2
+    } ],
+    "decisions" : {
+      "0088005" : "STOCK_REJECT"
+    }
+  }, {
+    "case" : "S6 多条在途取最早",
+    "itemCount" : 1,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "WAIT_IN_TRANSIT",
+      "decision" : "WAIT_IN_TRANSIT",
+      "decisionZh" : "等在途",
+      "detail" : "可用 1 件不够 2 件，但在途最早 2026-11-05 到货（4 天 ≤ 可等 14 天），可等在途；注意：存在冲突 ETA，需人工核对在途单",
+      "basis" : [ "最早在途 ETA 2026-11-05（距故障日 4 天）", "同一件号出现冲突 ETA，并列展示不擅自取一：2026-11-10、2026-11-05" ],
+      "etas" : [ "2026-11-10", "2026-11-05" ],
+      "evidenceCount" : 4
+    } ],
+    "decisions" : {
+      "0088005" : "WAIT_IN_TRANSIT"
+    }
+  }, {
+    "case" : "S7 三件一一对应",
+    "itemCount" : 3,
+    "items" : [ {
+      "sku" : "0088005",
+      "verdict" : "ACCEPT",
+      "verdictZh" : "通过",
+      "reason" : "BINDING_CONFIRMED",
+      "decision" : "TAKE_NOW",
+      "decisionZh" : "现取",
+      "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+      "basis" : [ "可用量 1 ≥ 需求 1", "库位 城东库·A区·1号架" ],
+      "etas" : [ ],
+      "evidenceCount" : 9
+    }, {
+      "sku" : "0088006",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "WAIT_IN_TRANSIT",
+      "decision" : "WAIT_IN_TRANSIT",
+      "decisionZh" : "等在途",
+      "detail" : "可用 1 件不够 2 件，但在途最早 2026-11-06 到货（5 天 ≤ 可等 14 天），可等在途",
+      "basis" : [ "最早在途 ETA 2026-11-06（距故障日 5 天）" ],
+      "etas" : [ "2026-11-06" ],
+      "evidenceCount" : 4
+    }, {
+      "sku" : "0088007",
+      "verdict" : "UNRESOLVED",
+      "verdictZh" : "待人工",
+      "reason" : "NEED_SUBSTITUTE",
+      "decision" : "NEED_SUBSTITUTE",
+      "decisionZh" : "需替代件",
+      "detail" : "在库为零且无在途到货，唯一出路是替代件选型（转兼容判定）",
+      "basis" : [ "在库量 0", "无在途" ],
+      "etas" : [ ],
+      "evidenceCount" : 4
+    } ],
+    "decisions" : {
+      "0088005" : "TAKE_NOW",
+      "0088006" : "WAIT_IN_TRANSIT",
+      "0088007" : "NEED_SUBSTITUTE"
+    }
+  } ],
+  "summary" : {
+    "caseCount" : 7,
+    "decisionCounts" : {
+      "TAKE_NOW" : 2,
+      "WAIT_IN_TRANSIT" : 3,
+      "NEED_SUBSTITUTE" : 2,
+      "ETA_INVALID" : 1,
+      "STOCK_REJECT" : 1
+    },
+    "decisionMatchesItemCount" : true,
+    "waitableDays" : 14,
+    "note" : "决策与草稿条目一一对应：每个件有且仅有一个决策结论（含不适用）。ETA 非法 → UNRESOLVED 并点名「在途单缺到货日期」；无货无在途 → NEED_SUBSTITUTE 转替代件兼容判定（Task 17）。"
+  }
+}

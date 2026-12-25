@@ -1,0 +1,37 @@
+{
+  "generatedBy": "scripts/gen-fixtures.mjs",
+  "seed": 20261123,
+  "count": 500,
+  "offline": true,
+  "fetchedReferenceRows": null,
+  "files": [
+    {
+      "path": "tests/stress/gen-snapshots.json",
+      "sha256": "d67acb4a1ce401992a5c76a0004c432b0c0afc8419d72ed21f819c3df4cfcdd3",
+      "bytes": 205531
+    },
+    {
+      "path": "tests/stress/gen-dirty.csv",
+      "sha256": "922cb573ce3a6edb60ed9a190e8f98cddec37628c8db633998323da1c1a18185",
+      "bytes": 74007
+    },
+    {
+      "path": "tests/stress/gen-dirty-gb18030.csv",
+      "sha256": "a54ae7f6481adb6b9e3ce90bd96cd1fd67f3bdc26d5c87a5744a76a2521e602e",
+      "bytes": 66306
+    }
+  ],
+  "dirtyComposition": {
+    "reservedMissing": 0.08,
+    "onHandNegative": 0.04,
+    "skuLeadingZeroLost": 0.06,
+    "warrantyMissing": 0.05,
+    "reservedGreaterThanOnHand": 0.03,
+    "inTransitPresent": 0.12,
+    "rareCharLocation": 0.1,
+    "longContractNo": 0.02,
+    "fullWidthAssetNo": 0.02,
+    "duplicateRow": 0.03
+  },
+  "note": "压力集为确定性合成数据，只做规模与鲁棒性验证，不得用于任何准确率声明；金标准见 tests/gold/（人工标注）。生成器白名单：只写 tests/stress 与 reports。"
+}

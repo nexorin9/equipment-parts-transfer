@@ -1,0 +1,137 @@
+/* ==========================================================================
+   医学装备科备件调拨系统 · 设计令牌 —— 语义层（tokens.css · 唯一真源）
+   --------------------------------------------------------------------------
+   本文件是**设计系统的唯一真源**：界面代码、组件、截图、文档一律引用这里的
+   令牌名。规则（机检 scripts/check-tokens.mjs 强制，计数必须为 0）：
+
+     1. 本文件的每一个令牌值都必须是 var(--…) 引用，**不得出现任何原始值**
+        （色值 / 字号 / 间距 / 圆角 / 时长 / 字重一律不留裸值）。
+     2. 原始值集中在 design-system/primitives.css（原始值层）。
+     3. design-system/theme.css 由 scripts/build-tokens.mjs 从上面两层解析
+        生成并扁平化，是应用实际加载的那一份（单文件、随 jar 打包）。
+        它是派生文件，**禁止手改**。
+     4. 业务样式（workbench.css / app.js / index.html）只准引用本层令牌。
+
+   视觉基调（对齐 uis/UI_BASELINE.md）：
+     像 Linear 的克制（一屏一个主角、几乎不用大色块），表格密度像 Stripe
+     Dashboard。本产品自己的那一下：左侧对话、右侧逐行可点回出处的《备件调拨
+     单》草稿，中间一条「待确认」细线把「它查到的」与「你确认的」分开。
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------ 1. 表面与层级 */
+  --surface-page: var(--c-canvas);
+  --surface-card: var(--c-surface);
+  --surface-sunken: var(--c-surface-sunken);
+  --surface-inverse: var(--c-ink-900);
+  --surface-primary-subtle: var(--c-primary-100);
+  --surface-overlay: var(--c-surface);
+
+  /* -------------------------------------------------------------- 2. 分隔线 */
+  --border-subtle: var(--c-line);
+  --border-default: var(--c-line-strong);
+  --border-strong: var(--c-ink-400);
+  --border-focus: var(--c-focus);
+
+  /* -------------------------------------------------------------- 3. 文字层级 */
+  --text-strong: var(--c-ink-900);
+  --text-body: var(--c-ink-700);
+  --text-secondary: var(--c-ink-500);
+  --text-muted: var(--c-ink-400);
+  --text-on-primary: var(--c-white);
+  --text-on-inverse: var(--c-surface);
+  --text-link: var(--c-primary-700);
+
+  /* ------------------------------------------- 4. 主色（深青 · 克制核查台） */
+  --primary: var(--c-primary-700);
+  --primary-hover: var(--c-primary-600);
+  --primary-active: var(--c-primary-800);
+  --primary-subtle: var(--c-primary-100);
+  --primary-border: var(--c-primary-200);
+  --on-primary: var(--c-white);
+
+  /* ------------------------------- 5. 语义四色：可用 / 拒判 / 待确认 / 保外风险 */
+  /* 语义色专用，不得挪用为装饰；状态必须同时带图标与中文文案，不靠颜色单独承载 */
+  --state-available: var(--c-success-700);
+  --state-available-bg: var(--c-success-100);
+  --state-available-border: var(--c-success-200);
+  --state-rejected: var(--c-danger-700);
+  --state-rejected-bg: var(--c-danger-100);
+  --state-rejected-border: var(--c-danger-200);
+  --state-pending: var(--c-warning-700);
+  --state-pending-bg: var(--c-warning-100);
+  --state-pending-border: var(--c-warning-200);
+  --state-cost-risk: var(--c-info-700);
+  --state-cost-risk-bg: var(--c-info-100);
+  --state-cost-risk-border: var(--c-info-200);
+
+  /* ------------------------------------------------------------ 6. 字号阶梯 */
+  --text-2xs: var(--fs-2xs);
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-3xl: var(--fs-3xl);
+
+  /* ------------------------------------------------------------ 7. 字重与行高 */
+  --weight-regular: var(--w-regular);
+  --weight-medium: var(--w-medium);
+  --weight-semibold: var(--w-semibold);
+  --leading-tight: var(--lh-tight);
+  --leading-normal: var(--lh-normal);
+  --leading-table: var(--lh-table);
+  --leading-number: var(--lh-number);
+
+  /* ------------------------------------------------------------ 8. 间距栅格 */
+  --space-1: var(--sp-1);
+  --space-2: var(--sp-2);
+  --space-3: var(--sp-3);
+  --space-4: var(--sp-4);
+  --space-5: var(--sp-5);
+  --space-6: var(--sp-6);
+  --space-8: var(--sp-8);
+  --space-10: var(--sp-10);
+
+  /* ---------------------------------------------------------------- 9. 圆角 */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+
+  /* ---------------------------------------------------------------- 10. 阴影 */
+  --shadow-card: var(--sh-card);
+  --shadow-overlay: var(--sh-overlay);
+  --shadow-modal: var(--sh-modal);
+
+  /* --------------------------------------------------------- 11. 动效四档 */
+  --duration-1: var(--d-1);
+  --duration-2: var(--d-2);
+  --duration-3: var(--d-3);
+  --duration-4: var(--d-4);
+  --ease-enter: var(--easing-enter);
+  --ease-exit: var(--easing-exit);
+  --ease-move: var(--easing-move);
+
+  /* ------------------------------------------------------------ 12. 焦点环 */
+  --focus-ring-color: var(--c-focus);
+  --focus-ring-width: var(--ring-width);
+  --focus-ring-offset: var(--ring-offset);
+
+  /* ------------------------------------------------------------ 13. 布局尺寸 */
+  --layout-sidebar-width: var(--sidebar-width);
+  --layout-content-max: var(--content-max);
+  --layout-topbar-height: var(--topbar-height);
+  --toast-max-width: var(--toast-max-w);
+  --table-header-height: var(--tbl-head-h);
+  --table-row-height: var(--tbl-row-h);
+  --table-row-height-compact: var(--tbl-row-h-compact);
+  --table-row-height-active: var(--tbl-row-h-active);
+  --hairline: var(--border-hairline);
+
+  /* ------------------------------------------------------- 14. 字体族与数字 */
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --numeric-align: var(--numeric-tabular);
+}

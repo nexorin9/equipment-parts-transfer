@@ -1,0 +1,171 @@
+{
+  "source": "lucide-icons/lucide",
+  "license": "ISC",
+  "note": "行内 SVG，stroke=currentColor 随字号走；禁止 emoji 当图标。",
+  "icons": {
+    "wrench": {
+      "file": "wrench.svg",
+      "usage": "维修工单 / 工具"
+    },
+    "package": {
+      "file": "package.svg",
+      "usage": "备件（件号 SKU）"
+    },
+    "boxes": {
+      "file": "boxes.svg",
+      "usage": "库存批次"
+    },
+    "warehouse": {
+      "file": "warehouse.svg",
+      "usage": "库房"
+    },
+    "map-pin": {
+      "file": "map-pin.svg",
+      "usage": "库位"
+    },
+    "truck": {
+      "file": "truck.svg",
+      "usage": "在途运输"
+    },
+    "clipboard-list": {
+      "file": "clipboard-list.svg",
+      "usage": "工单清单"
+    },
+    "clipboard-check": {
+      "file": "clipboard-check.svg",
+      "usage": "调拨单已核对"
+    },
+    "list-checks": {
+      "file": "list-checks.svg",
+      "usage": "逐条勾选"
+    },
+    "message-square": {
+      "file": "message-square.svg",
+      "usage": "提问（左侧对话栏）"
+    },
+    "search": {
+      "file": "search.svg",
+      "usage": "检索 / 查询"
+    },
+    "file-text": {
+      "file": "file-text.svg",
+      "usage": "单据与条款出处"
+    },
+    "link": {
+      "file": "link.svg",
+      "usage": "关联到原单据"
+    },
+    "check-circle": {
+      "file": "check-circle.svg",
+      "usage": "判定通过（可用）"
+    },
+    "x-circle": {
+      "file": "x-circle.svg",
+      "usage": "拒判"
+    },
+    "alert-triangle": {
+      "file": "alert-triangle.svg",
+      "usage": "待确认 / 风险提示"
+    },
+    "clock": {
+      "file": "clock.svg",
+      "usage": "在途 ETA / 等待"
+    },
+    "info": {
+      "file": "info.svg",
+      "usage": "说明"
+    },
+    "send": {
+      "file": "send.svg",
+      "usage": "递交调拨单"
+    },
+    "shield-check": {
+      "file": "shield-check.svg",
+      "usage": "保内"
+    },
+    "shield-alert": {
+      "file": "shield-alert.svg",
+      "usage": "保外"
+    },
+    "rotate-cw": {
+      "file": "rotate-cw.svg",
+      "usage": "重试 / 刷新"
+    },
+    "loader-circle": {
+      "file": "loader-circle.svg",
+      "usage": "加载态"
+    },
+    "x": {
+      "file": "x.svg",
+      "usage": "关闭"
+    },
+    "plus": {
+      "file": "plus.svg",
+      "usage": "新增条目"
+    },
+    "chevron-down": {
+      "file": "chevron-down.svg",
+      "usage": "展开"
+    },
+    "chevron-right": {
+      "file": "chevron-right.svg",
+      "usage": "折叠 / 下一步"
+    },
+    "download": {
+      "file": "download.svg",
+      "usage": "导出"
+    },
+    "terminal": {
+      "file": "terminal.svg",
+      "usage": "工具调用账"
+    },
+    "user": {
+      "file": "user.svg",
+      "usage": "维修工程师"
+    },
+    "users": {
+      "file": "users.svg",
+      "usage": "库管 / 主管"
+    },
+    "external-link": {
+      "file": "external-link.svg",
+      "usage": "打开原工单"
+    },
+    "copy": {
+      "file": "copy.svg",
+      "usage": "复制件号"
+    },
+    "printer": {
+      "file": "printer.svg",
+      "usage": "打印调拨单"
+    },
+    "flask-conical": {
+      "file": "flask-conical.svg",
+      "usage": "生化分析仪"
+    },
+    "activity": {
+      "file": "activity.svg",
+      "usage": "设备状态"
+    },
+    "replace": {
+      "file": "replace.svg",
+      "usage": "替代件 / 兼容"
+    },
+    "square-check-big": {
+      "file": "square-check-big.svg",
+      "usage": "已勾选条目"
+    },
+    "help-circle": {
+      "file": "help-circle.svg",
+      "usage": "帮助提示"
+    },
+    "layout-panel-left": {
+      "file": "layout-panel-left.svg",
+      "usage": "左对话右草稿布局"
+    },
+    "panel-right": {
+      "file": "panel-right.svg",
+      "usage": "右侧草稿栏"
+    }
+  }
+}

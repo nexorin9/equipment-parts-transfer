@@ -1,0 +1,20 @@
+{
+  "generatedBy" : "io.hospital.eqparts.fixtures.StressSnapshotWriter",
+  "seed" : 20261123,
+  "count" : 332,
+  "dataFile" : "stress-snapshots.json",
+  "sha256" : "edafd5728751d2317931113565c33de744d4a8fd24aa62e5402358860db01801",
+  "dirtyComposition" : {
+    "reservedMissing" : 0.08,
+    "onHandNegative" : 0.04,
+    "skuLeadingZeroLost" : 0.06,
+    "warrantyMissing" : 0.05,
+    "reservedGreaterThanOnHand" : 0.03,
+    "inTransitPresent" : 0.12,
+    "rareCharLocation" : 0.1,
+    "longContractNo" : 0.02,
+    "fullWidthAssetNo" : 0.02,
+    "duplicateRow" : 0.03
+  },
+  "note" : "压力集为确定性生成数据，只做规模与鲁棒性验证，不得用于任何准确率声明；金标准见 tests/gold/（人工标注）。"
+}

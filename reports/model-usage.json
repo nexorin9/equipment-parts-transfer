@@ -1,0 +1,35 @@
+{
+  "spec" : "model-usage/v1",
+  "note" : "按日与按线程聚合 token 与调用次数；降级次数与影响结论条数；密钥零落盘（keyPresent + 指纹前 4 位）。成功与失败都计入。",
+  "totals" : {
+    "calls" : 3,
+    "promptTokens" : 0,
+    "completionTokens" : 0,
+    "totalTokens" : 0,
+    "degradedCount" : 3,
+    "degradedAffectedConclusions" : 3,
+    "degradedRate" : 1.0
+  },
+  "byDay" : {
+    "2026-12-20" : {
+      "calls" : 3,
+      "promptTokens" : 0,
+      "completionTokens" : 0,
+      "degradedCount" : 3
+    }
+  },
+  "byThread" : {
+    "TH-D1" : {
+      "calls" : 2,
+      "promptTokens" : 0,
+      "completionTokens" : 0,
+      "degradedCount" : 2
+    },
+    "TH-D2" : {
+      "calls" : 1,
+      "promptTokens" : 0,
+      "completionTokens" : 0,
+      "degradedCount" : 1
+    }
+  }
+}

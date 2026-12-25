@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.hospital</groupId>
+  <artifactId>equipment-parts-transfer</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>医学装备科备件调拨系统</name>
+  <description>维修工程师在工单到场那一刻问一句备件现状，程序取回库存占用与保修区间，逐条给出带出处的结论并起草一张可递交的《备件调拨单》。</description>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <poi.version>5.2.5</poi.version>
+    <jackson.version>2.17.2</jackson.version>
+    <junit.version>5.10.2</junit.version>
+    <sqlite.version>3.46.1.3</sqlite.version>
+  </properties>
+
+  <dependencies>
+    <!-- 文件投递形态：读院内 Excel 导出（两行表头 / 合并单元格 / 数值型件号） -->
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml</artifactId>
+      <version>${poi.version}</version>
+    </dependency>
+
+    <!-- 本机存储（Task 9 线程账 / 幂等键表）与只读库视图形态的 JDBC 测试替身 -->
+    <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>${sqlite.version}</version>
+    </dependency>
+
+    <!-- 草稿与审计产物的 JSON 序列化 -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+
+    <!-- POI 用 log4j-api 记录日志，给一个实现与配置，避免启动时打横幅 -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>2.21.1</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>equipment-parts-transfer</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <argLine>-Dfile.encoding=UTF-8 -Djava.awt.headless=true</argLine>
+        </configuration>
+      </plugin>
+      <!-- 重新生成 tests/samples 下的真实形态样例：
+           mvn -q test-compile exec:exec -Dexec.classpathScope=test
+                -Dexec.mainClass=io.hospital.eqparts.fixtures.PartsExportFixtureWriter -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+      </plugin>
+      <!-- 静态分发路径：把设计系统派生主题与图标打进 jar 的 web/assets/ 下，
+           与 src/main/resources/web/index.html 里的 assets/theme.css 引用对齐。
+           本机 HTTP 服务（task 12）从 classpath:/web/ 取静态资源，
+           因此 jar 里必须自带主题与图标，不能依赖仓库目录。 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>copy-design-system</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.outputDirectory}/web/assets</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/design-system</directory>
+                  <includes>
+                    <include>theme.css</include>
+                  </includes>
+                </resource>
+                <resource>
+                  <directory>${project.basedir}/design-system/icons</directory>
+                  <targetPath>icons</targetPath>
+                  <includes>
+                    <include>*.svg</include>
+                  </includes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- 离线打包（Task 45）：可执行 fat jar，主类 shell.Main，java -jar 即起。
+           ServicesResourceTransformer 合并 sqlite-jdbc / POI 的 META-INF/services；
+           签名文件剔除避免 SecurityException。测试夹具在 src/test，天然不进 jar。 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.3</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <shadedArtifactAttached>false</shadedArtifactAttached>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>io.hospital.eqparts.shell.Main</mainClass>
+                </transformer>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+              </transformers>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                    <exclude>META-INF/DEPENDENCIES</exclude>
+                    <exclude>.env</exclude>
+                    <exclude>**/.env</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

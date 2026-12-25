@@ -1,0 +1,229 @@
+{
+  "spec" : "alt-matrix/v1",
+  "note" : "替代件兼容矩阵：没有证据就不判兼容。证据强度：声明级·强 / 历史换件级·中 / 备注级·弱；有效年限 5 年；兼容结论一律标「待人工选型」，不自动写回（spec.md §13）。",
+  "entries" : [ {
+    "case_id" : "GOLD-A15",
+    "source" : "gold-scope3",
+    "forSku" : "0088005",
+    "expected_verdict" : "ACCEPT",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "MANIFEST_DECLARATION",
+        "typeZh" : "厂商兼容声明",
+        "strength" : "声明级·强",
+        "locator" : "备件目录·厂商兼容声明页",
+        "recordDate" : "2026-01-10",
+        "counterExample" : false
+      } ],
+      "compatibility" : "COMPATIBLE",
+      "compatibilityZh" : "兼容（证据充分）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+      "handlingHint" : "需人工选型确认后进入草稿，不自动写回；保外费用另需二次确认",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "GOLD-A16",
+    "source" : "gold-scope3",
+    "forSku" : "0088005",
+    "expected_verdict" : "ACCEPT",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-051 结案记录·实际更换件号",
+        "recordDate" : "2024-03-15",
+        "counterExample" : false
+      }, {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-063 结案记录·实际更换件号",
+        "recordDate" : "2025-07-20",
+        "counterExample" : false
+      } ],
+      "compatibility" : "COMPATIBLE",
+      "compatibilityZh" : "兼容（证据充分）",
+      "evidenceRefs" : 2,
+      "detail" : "替代件 0088005-GB 有 2 次历史实际换件记录且无反例（历史换件级·中），判兼容；仍标「待人工选型」",
+      "handlingHint" : "需人工选型确认后进入草稿，不自动写回",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "GOLD-N22",
+    "source" : "gold-scope3",
+    "forSku" : "0088005",
+    "expected_verdict" : "UNRESOLVED",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "CATALOG_NOTE",
+        "typeZh" : "目录备注",
+        "strength" : "备注级·弱",
+        "locator" : "备件目录备注·仅规格相近",
+        "recordDate" : "2026-05-01",
+        "counterExample" : false
+      } ],
+      "compatibility" : "UNVERIFIED",
+      "compatibilityZh" : "兼容未验证（证据不足）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-GB 仅有目录备注（备注级·弱），备注不构成兼容证据",
+      "handlingHint" : "需人工选型：请备件管理员向厂商核实兼容性",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "GOLD-N23",
+    "source" : "gold-scope3",
+    "forSku" : "0088005",
+    "expected_verdict" : "REJECT",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-051 结案记录·实际更换件号",
+        "recordDate" : "2024-03-15",
+        "counterExample" : true,
+        "counterRef" : "WO-EXAMPLE-077 返修记录·装不上退回"
+      } ],
+      "compatibility" : "INCOMPATIBLE",
+      "compatibilityZh" : "不兼容（有反例）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-GB 出现过装不上或返修（反例定位：WO-EXAMPLE-077 返修记录·装不上退回），不得作为兼容替代件使用",
+      "handlingHint" : "请备件管理员重新选型；本替代件不再推荐",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "GOLD-N24",
+    "source" : "gold-scope3",
+    "forSku" : "0088005",
+    "expected_verdict" : "UNRESOLVED",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-019 结案记录·实际更换件号",
+        "recordDate" : "2019-01-01",
+        "counterExample" : false
+      } ],
+      "compatibility" : "UNVERIFIED",
+      "compatibilityZh" : "兼容未验证（证据不足）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-GB 的证据超出有效年限（5 年），标「历史参考 · 需核实」，不判兼容",
+      "handlingHint" : "需人工选型：先核实现有兼容口径是否仍有效",
+      "expired" : true
+    } ]
+  }, {
+    "case_id" : "BOUNDARY-SAME-SUFFIX",
+    "source" : "boundary",
+    "note" : "同后缀两个替代件：声明级判兼容，单次历史换件判证据不足，互不牵连",
+    "forSku" : "0088005",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "MANIFEST_DECLARATION",
+        "typeZh" : "厂商兼容声明",
+        "strength" : "声明级·强",
+        "locator" : "备件目录·厂商兼容声明页",
+        "recordDate" : "2026-01-10",
+        "counterExample" : false
+      } ],
+      "compatibility" : "COMPATIBLE",
+      "compatibilityZh" : "兼容（证据充分）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+      "handlingHint" : "需人工选型确认后进入草稿，不自动写回；保外费用另需二次确认",
+      "expired" : false
+    }, {
+      "sku" : "0088005-B",
+      "evidences" : [ {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-051 结案记录",
+        "recordDate" : "2025-06-01",
+        "counterExample" : false
+      } ],
+      "compatibility" : "UNVERIFIED",
+      "compatibilityZh" : "兼容未验证（证据不足）",
+      "evidenceRefs" : 1,
+      "detail" : "替代件 0088005-B 仅 1 次历史换件记录，证据不足（需 ≥ 2 次且无反例）",
+      "handlingHint" : "需人工选型",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "BOUNDARY-CONFLICT",
+    "source" : "boundary",
+    "note" : "证据互相矛盾：厂商声明 vs 返修反例 → 反例优先降级 INCOMPATIBLE 并附反例定位",
+    "forSku" : "0088005",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "MANIFEST_DECLARATION",
+        "typeZh" : "厂商兼容声明",
+        "strength" : "声明级·强",
+        "locator" : "备件目录·厂商兼容声明页",
+        "recordDate" : "2026-01-10",
+        "counterExample" : false
+      }, {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-051 结案记录",
+        "recordDate" : "2024-03-15",
+        "counterExample" : true,
+        "counterRef" : "WO-EXAMPLE-077 返修记录·装不上退回"
+      } ],
+      "compatibility" : "INCOMPATIBLE",
+      "compatibilityZh" : "不兼容（有反例）",
+      "evidenceRefs" : 2,
+      "detail" : "替代件 0088005-GB 出现过装不上或返修（反例定位：WO-EXAMPLE-077 返修记录·装不上退回），不得作为兼容替代件使用",
+      "handlingHint" : "请备件管理员重新选型；本替代件不再推荐",
+      "expired" : false
+    } ]
+  }, {
+    "case_id" : "BOUNDARY-EXPIRED",
+    "source" : "boundary",
+    "note" : "证据超出有效年限（2019 年，> 5 年）：不判兼容，标「历史参考 · 需核实」",
+    "forSku" : "0088005",
+    "candidates" : [ {
+      "sku" : "0088005-GB",
+      "evidences" : [ {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-019 结案记录",
+        "recordDate" : "2019-01-05",
+        "counterExample" : false
+      }, {
+        "type" : "HISTORICAL_SWAP",
+        "typeZh" : "历史实际换件",
+        "strength" : "历史换件级·中",
+        "locator" : "WO-EXAMPLE-023 结案记录",
+        "recordDate" : "2019-08-20",
+        "counterExample" : false
+      } ],
+      "compatibility" : "UNVERIFIED",
+      "compatibilityZh" : "兼容未验证（证据不足）",
+      "evidenceRefs" : 2,
+      "detail" : "替代件 0088005-GB 的证据超出有效年限（5 年），标「历史参考 · 需核实」，不判兼容",
+      "handlingHint" : "需人工选型：先核实现有兼容口径是否仍有效",
+      "expired" : true
+    } ]
+  } ],
+  "summary" : {
+    "judgments" : {
+      "COMPATIBLE" : 3,
+      "UNVERIFIED" : 4,
+      "INCOMPATIBLE" : 2
+    },
+    "compatibleAllCarryRefs" : true,
+    "catalogNoteAllUnverified" : true
+  }
+}

@@ -1,0 +1,129 @@
+/* ==========================================================================
+   医学装备科备件调拨系统 · 设计令牌 —— 原始值层（primitives）
+   --------------------------------------------------------------------------
+   本文件是**整个项目里唯一允许出现原始值的地方**：色值、字号、间距、圆角、
+   阴影、动效时长、缓动、字体族、布局尺寸全部写在这里。
+
+   层次关系：
+     design-system/primitives.css   ← 原始值（手写，本文件）
+     design-system/tokens.css       ← 语义令牌（唯一真源，只写 var(--…) 引用）
+     design-system/theme.css        ← 运行时产物（scripts/build-tokens.mjs 生成，禁手改）
+
+   纪律（机检 scripts/check-tokens.mjs 强制）：
+     - 令牌声明必须写在 :root 块内；
+     - 除 0 / 1px / 100% 外，业务样式文件不得出现裸色值、裸字号、裸间距；
+     - 本文件里的原始值不得被复制到业务样式中，一律经 tokens.css 取用。
+
+   视觉基调（对齐 uis/UI_BASELINE.md）：克制的中后台核查台。深青主色、hairline
+   分层、几乎不用大色块、表格密度高。上游自动生成的暗色赛博皮肤（#0F172A 底 +
+   荧光绿 + 衬线标题）**未采用**。
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------- 调色板 */
+  /* 中性层：任何医院产品先建立这一层 */
+  --c-canvas: #f6f7f8;          /* 页面底 */
+  --c-surface: #ffffff;         /* 卡片底 */
+  --c-surface-sunken: #f1f3f5;  /* 表头、凹槽、区块底 */
+  --c-white: #ffffff;
+  --c-line: #e2e6ea;            /* hairline 分隔线 */
+  --c-line-strong: #cbd2d9;
+  --c-ink-900: #1a1f24;         /* 主文字 */
+  --c-ink-700: #3c464f;         /* 正文强调 */
+  --c-ink-500: #5b6670;         /* 次要文字 */
+  --c-ink-400: #98a2ac;         /* 占位与禁用 */
+
+  /* 主色：深青（医院机构识别色方向），只用于主按钮、选中态、关键数据 */
+  --c-primary-800: #0a454c;
+  --c-primary-700: #0e5a63;
+  --c-primary-600: #12707b;
+  --c-primary-200: #b9d9dd;
+  --c-primary-100: #e3f0f1;
+
+  /* 语义四色：可用 / 拒判 / 待确认 / 保外风险 —— 不另加第五色 */
+  --c-success-700: #067647;
+  --c-success-200: #a9e0c6;
+  --c-success-100: #e4f4ed;
+  --c-danger-700: #b42318;
+  --c-danger-200: #f2b8b3;
+  --c-danger-100: #fbe9e7;
+  --c-warning-700: #b54708;
+  --c-warning-200: #f5d19a;
+  --c-warning-100: #fdf1e3;
+  --c-info-700: #175cd3;
+  --c-info-200: #b3cdfa;
+  --c-info-100: #e8f0fd;
+
+  /* 焦点环 */
+  --c-focus: #12707b;
+
+  /* -------------------------------------------------------------- 字号阶梯 */
+  /* 界面密度高于内容站，基数 14；Web 端一律 rem，不用 px 写 font-size */
+  --fs-2xs: 0.6875rem;   /* 11px 辅助标记、单位、轴标签 */
+  --fs-xs: 0.75rem;      /* 12px 表头、标签 */
+  --fs-sm: 0.8125rem;    /* 13px 表格正文 */
+  --fs-base: 0.875rem;   /* 14px 正文、表单、按钮 */
+  --fs-lg: 1rem;         /* 16px 区块标题 */
+  --fs-xl: 1.25rem;      /* 20px 小节标题 */
+  --fs-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --fs-3xl: 2rem;        /* 32px 概览数字 */
+
+  /* ---------------------------------------------------------------- 字重行高 */
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-table: 1.35;
+  --lh-number: 1.1;
+
+  /* ---------------------------------------------------------------- 间距栅格 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* -------------------------------------------------------------------- 圆角 */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* -------------------------------------------------------------------- 阴影 */
+  /* 分层靠 hairline + 轻微阴影，不靠大色块 */
+  --sh-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --sh-overlay: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --sh-modal: 0 24px 48px rgba(16, 24, 40, 0.18);
+
+  /* -------------------------------------------------------------------- 动效 */
+  --d-1: 120ms;   /* 按钮、开关、勾选 */
+  --d-2: 180ms;   /* 悬停、展开、tooltip */
+  --d-3: 240ms;   /* 面板、抽屉、弹窗 */
+  --d-4: 320ms;   /* 路由切换、视图过渡 */
+  --easing-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --easing-move: ease-in-out;
+
+  /* -------------------------------------------------------------------- 字体 */
+  --font-sans-stack: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono-stack: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* -------------------------------------------------------------------- 其它 */
+  --numeric-tabular: tabular-nums;
+  --border-hairline: 1px;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --sidebar-width: 240px;
+  --content-max: 1280px;
+  --topbar-height: 60px;
+  --toast-max-w: 28rem;
+  --tbl-head-h: 40px;
+  --tbl-row-h: 36px;
+  --tbl-row-h-compact: 32px;
+  --tbl-row-h-active: 44px;
+}

@@ -1,0 +1,965 @@
+{
+  "goldFile" : [ "tests/gold/gold-cases.json", "tests/gold/batch-2.json" ],
+  "kernelScope" : 6,
+  "total" : 94,
+  "scored" : 94,
+  "notApplicable" : 0,
+  "mismatches" : 0,
+  "confusion" : {
+    "expectedAccept" : 40,
+    "actualRejectedOrUnresolved" : 54,
+    "actualAccept" : 40,
+    "trueAccept" : 40
+  },
+  "precision" : 1.0,
+  "recall" : 1.0,
+  "rejectionRate" : 0.5745,
+  "thresholds" : {
+    "rejectionRate" : ">= 0.2",
+    "precision" : ">= 0.9",
+    "recall" : ">= 0.85"
+  },
+  "pass" : true,
+  "negativesAccepted" : [ ],
+  "perCase" : [ {
+    "case_id" : "GOLD-A01",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A02",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 1 件、占用 0 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A03",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·2号架 在库 3 件、占用 1 件、可用 2 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A04",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A05",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A06",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·龘区·靐号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A07",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A08",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 10,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 0 件、可用 2 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A09",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 5 件、占用 2 件、可用 3 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A10",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·3号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A11",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 不在保修区间 2025-01-01 ~ 2025-12-31 内，属保外；无目录价/领用历史数据，成本区间不给（不编造）",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A12",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-12-31 在保修区间内，但距保修截止仅剩 0 天（≤ 30 天，临界），领用口径需尽快人工确认",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A13",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-01-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 364 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A14",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2025-06-01 ~ 2027-05-31 内（剩余 211 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A15",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0088005-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A16",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 4,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0088005-GB 有 2 次历史实际换件记录且无反例（历史换件级·中），判兼容；仍标「待人工选型」",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A17",
+    "scope" : 5,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 10,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 0 件、可用 2 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A19",
+    "scope" : 6,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A20",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A21",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-03-01 ~ 2027-02-28 内（剩余 119 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A22",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城南库·B区·3号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A23",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-01-15 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 350 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A24",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 5 件、占用 4 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-A25",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·C区·1号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N01",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行的后缀是 B，工单上的后缀是 A，同型号不同后缀不可直接换件",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N02",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行后缀缺失（工单后缀：A，库存后缀：（缺）），无法确认绑定，不得按机型前缀放行",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N03",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行的机型是 BS-300，工单上的机型是 BS-200",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N04",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "ASSET_MISMATCH",
+    "actual_reason" : "ASSET_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的资产编号是 EQ-EXAMPLE-002，工单上的资产编号是 EQ-EXAMPLE-001",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N05",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "WO_MISMATCH",
+    "actual_reason" : "WO_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的工单号是 WO-EXAMPLE-002，本工单是 WO-EXAMPLE-001，该库存行不属于本工单",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N06",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SERIAL_MISMATCH",
+    "actual_reason" : "SERIAL_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的序列号是 SN-EXAMPLE-002，工单上的序列号是 SN-EXAMPLE-001",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N07",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SERIAL_MISMATCH",
+    "actual_reason" : "SERIAL_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的序列号是 ，工单上的序列号是 SN-EXAMPLE-001",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N08",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MISSING_ON_HAND",
+    "actual_reason" : "MISSING_ON_HAND",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行没有在库量",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N09",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "RESERVED_MISSING",
+    "actual_reason" : "RESERVED_MISSING",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行没有占用量，库存系统未维护占用量，不能把在库 2 件当可用",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N10",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "DIRTY_ON_HAND",
+    "actual_reason" : "DIRTY_ON_HAND",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的在库量是负数 -1",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N11",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "NO_AVAILABLE_QTY",
+    "actual_reason" : "NO_AVAILABLE_QTY",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行在库 2 件，已占用 2 件，可用为零",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N12",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "INSUFFICIENT_QTY",
+    "actual_reason" : "INSUFFICIENT_QTY",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行可用 2 件，不够这一单要的 3 件",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N13",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SKU_NOT_FOUND",
+    "actual_reason" : "SKU_NOT_FOUND",
+    "evidenceCount" : 1,
+    "detail" : "导出表里没有件号 0099999 的库存行",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N14",
+    "scope" : 1,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "AMBIGUOUS_SKU",
+    "actual_reason" : "AMBIGUOUS_SKU",
+    "evidenceCount" : 3,
+    "detail" : "件号 0088005 命中 2 行，去重合并后 2 个候选：候选 0088005 [第 1 行（城东库·A区·1号架·后缀 A·在库 2）] 排序理由：证据强度 1 路 → 可用 1 件 → 保修 保内 → 到货 无在途（同键以件号字典序兜底，同输入必得同序）；候选 0088005 [第 2 行（城南库·B区·2号架·后缀 A·在库 1）] 排序理由：证据强度 1 路 → 可用 1 件 → 保修 保内 → 到货 无在途（同键以件号字典序兜底，同输入必得同序），请人工选型（同输入同序）",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N15",
+    "scope" : 1,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "AMBIGUOUS_SKU",
+    "actual_reason" : "AMBIGUOUS_SKU",
+    "evidenceCount" : 4,
+    "detail" : "件号 0088006 命中 3 行，去重合并后 3 个候选：候选 0088006 [第 1 行（城东库·A区·1号架·后缀 A·在库 2）] 排序理由：证据强度 1 路 → 可用 1 件 → 保修 保内 → 到货 无在途（同键以件号字典序兜底，同输入必得同序）；候选 0088006 [第 2 行（城南库·B区·2号架·后缀 A·在库 1）] 排序理由：证据强度 1 路 → 可用 1 件 → 保修 保内 → 到货 无在途（同键以件号字典序兜底，同输入必得同序）；候选 0088006 [第 3 行（城北库·C区·1号架·后缀 A·在库 0）] 排序理由：证据强度 1 路 → 可用 0 件 → 保修 保内 → 到货 无在途（同键以件号字典序兜底，同输入必得同序），请人工选型（同输入同序）",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N16",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SKU_LEADING_ZERO_LOST",
+    "actual_reason" : "SKU_LEADING_ZERO_LOST",
+    "evidenceCount" : 2,
+    "detail" : "导出第 1 行的件号是 88001，需求件号 0088001 的前导零被 Excel 当数字吃掉了",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N17",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有保修起止（缺 warrantyFrom），保内保外判不了，需人工核对合同",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N18",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有保修起止（缺 warrantyTo），保内保外判不了，需人工核对合同",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N19",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有承保厂商，无法确认是否在保",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N20",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "工单没有故障日期（或缺失/非法），无法判断故障发生时是否在保",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N21",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行的保修起止不是合法日期",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N22",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；原件 0088005 的替代件候选证据均不足：0088005-GB（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N23",
+    "scope" : 3,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "INCOMPATIBLE",
+    "actual_reason" : "INCOMPATIBLE",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0088005-GB 出现过装不上或返修（反例定位：WO-EXAMPLE-077 返修记录·装不上退回），不得作为兼容替代件使用",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N24",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；原件 0088005 的替代件候选证据均不足：0088005-GB（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N25",
+    "scope" : 5,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "ETA_INVALID",
+    "actual_reason" : "ETA_INVALID",
+    "evidenceCount" : 4,
+    "detail" : "在途单缺到货日期（格式非法：预计下周），无法判断能否等到，需人工核对在途单",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N26",
+    "scope" : 5,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "NEED_SUBSTITUTE",
+    "actual_reason" : "NEED_SUBSTITUTE",
+    "evidenceCount" : 4,
+    "detail" : "在库为零且无在途到货，唯一出路是替代件选型（转兼容判定）",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N27",
+    "scope" : 6,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "STOCK_CONFLICT",
+    "actual_reason" : "STOCK_CONFLICT",
+    "evidenceCount" : 4,
+    "detail" : "三源占用冲突，请库管/信息科核对哪路权威：占用量不一致：接口 1（parts 接口返回·2026-11-01 08:01） vs 库视图 0（PARTS_STOCK 视图列·2026-11-01 08:02）（差 1）",
+    "status" : "match"
+  }, {
+    "case_id" : "GOLD-N28",
+    "scope" : 6,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "DIRTY_RESERVED",
+    "actual_reason" : "DIRTY_RESERVED",
+    "evidenceCount" : 4,
+    "detail" : "库存占用异常，请库管核对：脏占用（api·parts 接口返回·2026-11-01 08:01）：占用量 3 大于在库量 2",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A01",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·B区·2号架 在库 3 件、占用 1 件、可用 2 件；故障日 2026-11-01 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 60 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A02",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城南库·A区·3号架 在库 5 件、占用 0 件、可用 5 件；故障日 2026-10-15 落在保修区间 2025-06-01 ~ 2027-05-31 内（剩余 228 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A03",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城北库·C区·1号架 在库 4 件、占用 1 件、可用 3 件；故障日 2026-11-20 落在保修区间 2026-02-01 ~ 2027-01-31 内（剩余 72 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A04",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·1号架 在库 2 件、占用 0 件、可用 2 件；故障日 2026-11-15 在保修区间内，但距保修截止仅剩 5 天（≤ 30 天，临界），领用口径需尽快人工确认",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A05",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城南库·B区·2号架 在库 3 件、占用 2 件、可用 1 件；故障日 2026-11-01 不在保修区间 2024-01-01 ~ 2026-06-30 内，属保外；无目录价/领用历史数据，成本区间不给（不编造）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A06",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 1 件、占用 0 件、可用 1 件；替代件 0088106-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A07",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 4,
+    "detail" : "第 1 行在库 1 件、占用 1 件、可用 0 件；替代件 0088107-H 有 2 次历史实际换件记录且无反例（历史换件级·中），判兼容；仍标「待人工选型」",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A08",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 4,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0088108-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A09",
+    "scope" : 6,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城南库·A区·2号架 在库 3 件、占用 1 件、可用 2 件；故障日 2026-11-05 落在保修区间 2025-09-01 ~ 2026-12-31 内（剩余 56 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A10",
+    "scope" : 6,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·5号架 在库 4 件、占用 0 件、可用 4 件；故障日 2026-10-20 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 72 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A11",
+    "scope" : 5,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 10,
+    "detail" : "城北库·C区·3号架 在库 4 件、占用 1 件、可用 3 件；故障日 2026-11-01 落在保修区间 2025-05-01 ~ 2027-04-30 内（剩余 180 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A12",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城西库·D区·9号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-11-12 落在保修区间 2026-01-01 ~ 2026-12-31 内（剩余 49 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A13",
+    "scope" : 2,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城南库·B区·3号架 在库 3 件、占用 1 件、可用 2 件；故障日 2026-09-30 落在保修区间 2026-04-01 ~ 2027-03-31 内（剩余 182 天），属保内",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A14",
+    "scope" : 1,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城北库·A区·1号架 在库 6 件、占用 0 件、可用 6 件；故障日 2026-11-18 在保修区间内，但距保修截止仅剩 12 天（≤ 30 天，临界），领用口径需尽快人工确认",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A15",
+    "scope" : 3,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : null,
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0077001-GB 有厂商兼容声明（1 条，声明级·强），判兼容；按 spec.md §13 仍标「待人工选型」，不自动写回",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-A16",
+    "scope" : 6,
+    "expected_verdict" : "ACCEPT",
+    "actual_verdict" : "ACCEPT",
+    "expected_reason" : "BINDING_CONFIRMED",
+    "actual_reason" : "BINDING_CONFIRMED",
+    "evidenceCount" : 9,
+    "detail" : "城东库·A区·6号架 在库 2 件、占用 1 件、可用 1 件；故障日 2026-12-01 在保修区间内，但距保修截止仅剩 14 天（≤ 30 天，临界），领用口径需尽快人工确认",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N01",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 1 件、占用 0 件、可用 1 件；原件 0088201 的替代件候选证据均不足：0088201-T（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N02",
+    "scope" : 3,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "INCOMPATIBLE",
+    "actual_reason" : "INCOMPATIBLE",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；替代件 0088202-X 出现过装不上或返修（反例定位：WO-G2-H04 结案记录·返修单），不得作为兼容替代件使用",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N03",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；原件 0088203 的替代件候选证据均不足：0088203-OLD（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N04",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "NEED_SUBSTITUTE",
+    "actual_reason" : "NEED_SUBSTITUTE",
+    "evidenceCount" : 4,
+    "detail" : "在库为零且无在途到货，唯一出路是替代件选型（转兼容判定）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N05",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 1 件、占用 1 件、可用 0 件；原件 0088205 的替代件候选证据均不足：0088205-GB（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N06",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "UNVERIFIED_COMPAT",
+    "actual_reason" : "UNVERIFIED_COMPAT",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行在库 0 件、占用 0 件、可用 0 件；原件 0088206 的替代件候选证据均不足：0088206-OTHER（兼容未验证（证据不足）） 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N07",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有保修起止（缺 warrantyFrom），保内保外判不了，需人工核对合同",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N08",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有保修起止（缺 warrantyTo），保内保外判不了，需人工核对合同",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N09",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行的保修起止不是合法日期",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N10",
+    "scope" : 2,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "工单没有故障日期（或缺失/非法），无法判断故障发生时是否在保",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N11",
+    "scope" : 3,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "WARRANTY_RANGE_MISSING",
+    "actual_reason" : "WARRANTY_RANGE_MISSING",
+    "evidenceCount" : 3,
+    "detail" : "第 1 行没有保修起止（缺 warrantyFrom、warrantyTo），保内保外判不了，需人工核对合同；另替代件 0088211-GB 需人工选型",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N12",
+    "scope" : 6,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "STOCK_CONFLICT",
+    "actual_reason" : "STOCK_CONFLICT",
+    "evidenceCount" : 3,
+    "detail" : "三源占用冲突，请库管/信息科核对哪路权威：占用量不一致：接口 2（parts 接口返回·2026-11-11 08:00） vs 库视图 0（PARTS_STOCK 视图列·2026-11-11 08:01）（差 2）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N13",
+    "scope" : 6,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "STOCK_CONFLICT",
+    "actual_reason" : "STOCK_CONFLICT",
+    "evidenceCount" : 4,
+    "detail" : "三源占用冲突，请库管/信息科核对哪路权威：在库量不一致：接口 5（parts 接口返回·2026-11-12 07:01） vs 库视图 2（PARTS_STOCK 视图列·2026-11-12 07:02）（差 3）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N14",
+    "scope" : 6,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "DIRTY_RESERVED",
+    "actual_reason" : "DIRTY_RESERVED",
+    "evidenceCount" : 3,
+    "detail" : "库存占用异常，请库管核对：脏占用（api·parts 接口返回·2026-11-13 08:00）：占用量 4 大于在库量 2；占用量不一致：接口 4（parts 接口返回·2026-11-13 08:00） vs 库视图 1（PARTS_STOCK 视图列·2026-11-13 08:01）（差 3）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N15",
+    "scope" : 6,
+    "expected_verdict" : "UNRESOLVED",
+    "actual_verdict" : "UNRESOLVED",
+    "expected_reason" : "STOCK_CONFLICT",
+    "actual_reason" : "STOCK_CONFLICT",
+    "evidenceCount" : 4,
+    "detail" : "补充源有脏占用，与权威源并列待人工核对：脏占用（file·第 12 行·2026-11-14 07:00）：占用量为负数 -1；文件投递与权威源不一致（补充差异）：文件 3（第 12 行·2026-11-14 07:00）/-1（第 12 行·2026-11-14 07:00） vs 权威 3（parts 接口返回·2026-11-14 07:01）/1（parts 接口返回·2026-11-14 07:01）",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N16",
+    "scope" : 6,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "DIRTY_RESERVED",
+    "actual_reason" : "DIRTY_RESERVED",
+    "evidenceCount" : 2,
+    "detail" : "库存占用异常，请库管核对：脏占用（file·第 15 行·2026-11-15 07:00）：占用量 3 大于在库量 1",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N17",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "RESERVED_MISSING",
+    "actual_reason" : "RESERVED_MISSING",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行没有占用量，库存系统未维护占用量，不能把在库 2 件当可用",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N18",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "DIRTY_ON_HAND",
+    "actual_reason" : "DIRTY_ON_HAND",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的在库量是负数 -2",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N19",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SKU_LEADING_ZERO_LOST",
+    "actual_reason" : "SKU_LEADING_ZERO_LOST",
+    "evidenceCount" : 2,
+    "detail" : "导出第 1 行的件号是 88219，需求件号 0088219 的前导零被 Excel 当数字吃掉了",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N20",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "NO_AVAILABLE_QTY",
+    "actual_reason" : "NO_AVAILABLE_QTY",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行在库 3 件，已占用 3 件，可用为零",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N21",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行的机型是 XS-800，工单上的机型是 BS-200",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N22",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行的后缀是 B，工单上的后缀是 A，同型号不同后缀不可直接换件",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N23",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "MODEL_SUFFIX_MISMATCH",
+    "actual_reason" : "MODEL_SUFFIX_MISMATCH",
+    "evidenceCount" : 2,
+    "detail" : "第 1 行后缀缺失（工单后缀：A，库存后缀：（缺）），无法确认绑定，不得按机型前缀放行",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N24",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "ASSET_MISMATCH",
+    "actual_reason" : "ASSET_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的资产编号是 EQ-G2-999，工单上的资产编号是 EQ-G2-224",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N25",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "SERIAL_MISMATCH",
+    "actual_reason" : "SERIAL_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的序列号是 SN-G2-888，工单上的序列号是 SN-G2-225",
+    "status" : "match"
+  }, {
+    "case_id" : "G2-N26",
+    "scope" : 1,
+    "expected_verdict" : "REJECT",
+    "actual_verdict" : "REJECT",
+    "expected_reason" : "WO_MISMATCH",
+    "actual_reason" : "WO_MISMATCH",
+    "evidenceCount" : 1,
+    "detail" : "第 1 行的工单号是 WO-G2-777，本工单是 WO-G2-226，该库存行不属于本工单",
+    "status" : "match"
+  } ]
+}
